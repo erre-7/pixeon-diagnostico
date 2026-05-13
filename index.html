@@ -1,0 +1,2524 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico Comercial — Pixeon × Cloud Humans</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --brand:#22BC9F; --brand-dark:#14705F; --brand-light:#DDF4F0; --brand-mid:#7AD6C5;
+  --ch-orange:#FF8C42; --ch-orange-light:#FFF5EE;
+  --green:#10B981; --green-light:#ECFDF5;
+  --amber:#F59E0B; --amber-light:#FFFBEB;
+  --blue:#3B82F6; --blue-light:#EFF6FF;
+  --purple:#8B5CF6; --purple-light:#F3EEFE;
+  --red:#EF4444;
+  --dark:#0d2900; --gray:#6B7280;
+  --gray-light:#FBFCF7; --gray-border:#E5E9DC;
+  --white:#FFFFFF; --text:#0e1a0a;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'DM Sans',sans-serif; background:var(--gray-light); color:var(--text); min-height:100vh; }
+.site-header { background:var(--white); border-bottom:1px solid var(--gray-border); padding:0 2rem; display:flex; align-items:center; justify-content:space-between; height:60px; position:sticky; top:0; z-index:100; }
+.logos { display:flex; align-items:center; gap:1.25rem; }
+.logo-client { display:flex; align-items:center; gap:0.5rem; }
+.logo-client .name { font-size:1.5rem; font-weight:700; color:var(--brand); letter-spacing:-0.04em; font-family:'DM Sans',sans-serif; text-transform:lowercase; }
+.logo-client img { height:36px; width:auto; max-width:160px; object-fit:contain; }
+.logo-sep { width:1px; height:24px; background:var(--gray-border); }
+.logo-ch img, .logo-ch svg { height:36px; width:auto; display:block; }
+.logo-ch { display:flex; align-items:center; }
+.header-badge { background:var(--brand-light); color:var(--brand-dark); font-size:0.75rem; font-weight:600; padding:0.3rem 0.75rem; border-radius:20px; letter-spacing:0.02em; }
+.nav-tabs { background:var(--white); border-bottom:1px solid var(--gray-border); display:flex; padding:0 2rem; overflow-x:auto; position:sticky; top:60px; z-index:90; }
+.nav-tab { padding:0.875rem 1.25rem; font-size:0.85rem; font-weight:500; color:var(--gray); cursor:pointer; border-bottom:2px solid transparent; white-space:nowrap; transition:all 0.2s; background:none; border:none; font-family:'DM Sans',sans-serif; }
+.nav-tab:hover { color:var(--brand); }
+.nav-tab.active { color:var(--brand); border-bottom-color:var(--brand); font-weight:600; }
+.main { max-width:1100px; margin:0 auto; padding:2.5rem 2rem; }
+.tab-content { display:none; }
+.tab-content.active { display:block; }
+.section-header { margin-bottom:2rem; }
+.section-title { font-size:1.5rem; font-weight:700; color:var(--text); letter-spacing:-0.02em; }
+.section-subtitle { font-size:0.875rem; color:var(--gray); margin-top:0.35rem; }
+.section-rule { width:32px; height:3px; background:var(--brand); border-radius:2px; margin-top:0.6rem; }
+
+.hero-grid { display:grid; grid-template-columns:repeat(6, 1fr); gap:0.85rem; margin-bottom:1rem; }
+.hero-card { background:var(--white); border:1px solid var(--gray-border); border-radius:14px; padding:1.1rem 1rem; position:relative; overflow:hidden; }
+.hero-card.featured { background:linear-gradient(135deg, var(--brand-dark) 0%, var(--brand) 100%); border-color:transparent; }
+.hero-card .label { font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:var(--gray); margin-bottom:0.5rem; }
+.hero-card.featured .label { color:rgba(255,255,255,0.85); }
+.hero-card .value { font-size:1.6rem; font-weight:700; color:var(--text); letter-spacing:-0.03em; line-height:1; transition:transform 0.18s; }
+.hero-card.featured .value { color:white; font-size:1.95rem; }
+.hero-card .sub { font-size:0.75rem; color:var(--gray); margin-top:0.4rem; }
+.hero-card.featured .sub { color:rgba(255,255,255,0.85); }
+.accent-bar { position:absolute; bottom:0; left:0; height:3px; width:100%; background:var(--brand); border-radius:0 0 14px 14px; }
+.hero-card.featured .accent-bar { background:rgba(255,255,255,0.3); }
+
+.sc-sel-row { display:flex; align-items:center; gap:0.5rem; margin-bottom:1rem; flex-wrap:wrap; }
+.sc-sel-btn { padding:0.35rem 0.9rem; border-radius:20px; font-size:0.8rem; font-weight:600; cursor:pointer; border:1.5px solid var(--gray-border); background:white; color:var(--gray); transition:all 0.15s; font-family:'DM Sans',sans-serif; }
+.sc-sel-btn:hover { border-color:var(--brand); color:var(--brand); }
+.sc-sel-btn.active { background:var(--brand); border-color:var(--brand); color:white; }
+.sc-sel-btn.custom { border-color:var(--brand); color:var(--brand-dark); }
+.sc-sel-btn.custom.active { background:var(--brand-dark); border-color:var(--brand-dark); }
+
+.tag-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-bottom:2rem; }
+.tag-card { background:var(--white); border:1px solid var(--gray-border); border-radius:12px; padding:1.25rem; border-top:3px solid var(--brand); }
+.tag-card.orange { border-top-color:var(--ch-orange); }
+.tag-card.blue { border-top-color:var(--blue); }
+.tag-card.purple { border-top-color:var(--purple); }
+.tag-name { font-weight:700; font-size:0.95rem; color:var(--text); margin-bottom:0.25rem; }
+.tag-badge { display:inline-block; font-size:0.7rem; font-weight:700; padding:0.2rem 0.5rem; border-radius:6px; margin-bottom:0.75rem; background:var(--brand-light); color:var(--brand-dark); }
+.tag-card.orange .tag-badge { background:var(--ch-orange-light); color:var(--ch-orange); }
+.tag-card.blue .tag-badge { background:var(--blue-light); color:var(--blue); }
+.tag-card.purple .tag-badge { background:var(--purple-light); color:var(--purple); }
+.tag-desc { font-size:0.8rem; color:var(--gray); line-height:1.5; }
+.tag-pills { display:flex; gap:0.4rem; margin-top:0.75rem; flex-wrap:wrap; }
+.pill { font-size:0.68rem; font-weight:700; padding:0.2rem 0.5rem; border-radius:4px; }
+.pill-brand { background:var(--brand-light); color:var(--brand-dark); }
+.pill-orange { background:var(--ch-orange-light); color:var(--ch-orange); }
+.pill-blue { background:var(--blue-light); color:var(--blue); }
+.pill-purple { background:var(--purple-light); color:var(--purple); }
+.info-box { background:var(--green-light); border-left:3px solid var(--green); border-radius:0 10px 10px 0; padding:1rem 1.25rem; margin-top:1.5rem; font-size:0.875rem; color:var(--text); line-height:1.55; }
+.info-box strong { color:var(--green); }
+.brand-info-box { background:var(--brand-light); border-left:3px solid var(--brand); border-radius:0 10px 10px 0; padding:1rem 1.25rem; margin-bottom:2rem; font-size:0.85rem; color:var(--brand-dark); display:flex; align-items:center; gap:1rem; }
+
+.comp-section { background:var(--white); border:1px solid var(--gray-border); border-radius:14px; padding:1.75rem; }
+.comp-title { font-size:1rem; font-weight:700; margin-bottom:0.25rem; }
+.comp-sub { font-size:0.8rem; color:var(--gray); margin-bottom:1.5rem; }
+.bar-row { display:flex; align-items:flex-start; gap:1rem; margin-bottom:1.25rem; padding-bottom:1rem; border-bottom:1px dashed var(--gray-border); }
+.bar-row:last-of-type { border-bottom:none; padding-bottom:0; margin-bottom:0; }
+.bar-label { width:280px; flex-shrink:0; padding-top:0.15rem; }
+.bar-label .name { font-size:0.85rem; font-weight:600; color:var(--text); display:block; margin-bottom:0.2rem; line-height:1.3; }
+.bar-label .desc { font-size:0.72rem; color:var(--gray); line-height:1.45; display:block; }
+.bar-row .bar-track-wrap { flex:1; display:flex; align-items:center; gap:0.75rem; padding-top:0.25rem; flex-wrap:wrap; }
+.bar-track { flex:1; height:28px; background:var(--gray-light); border-radius:6px; overflow:hidden; min-width:120px; }
+.bar-fill { height:100%; border-radius:6px; display:flex; align-items:center; padding-left:0.75rem; transition:width .25s ease; }
+.bar-fill span { font-size:0.72rem; font-weight:600; color:white; white-space:nowrap; }
+.bar-pct { font-size:0.85rem; font-weight:700; color:var(--text); width:46px; text-align:right; }
+.bar-tag { font-size:0.7rem; font-weight:600; padding:0.15rem 0.5rem; border-radius:4px; width:96px; text-align:center; flex-shrink:0; }
+.bar-tag.edicao { background:var(--ch-orange-light); color:var(--ch-orange); }
+.bar-tag.conteudo { background:var(--brand-light); color:var(--brand-dark); }
+.bar-tag.visualizacao { background:var(--blue-light); color:var(--blue); }
+.bar-tag.n3 { background:var(--purple-light); color:var(--purple); }
+.bar-customize { display:flex; align-items:center; gap:0.5rem; }
+.bar-customize select { padding:0.25rem 0.4rem; font-size:0.7rem; border:1px solid var(--gray-border); border-radius:6px; background:white; font-family:'DM Sans',sans-serif; cursor:pointer; }
+.bar-customize input[type=range] { width:80px; accent-color:var(--brand); }
+.bar-customize .ret-pct { font-family:'DM Mono',monospace; font-size:0.7rem; font-weight:700; color:var(--brand-dark); width:36px; text-align:right; }
+.switch-mini { position:relative; display:inline-block; width:32px; height:18px; }
+.switch-mini input { opacity:0; width:0; height:0; }
+.switch-mini span { position:absolute; cursor:pointer; inset:0; background:#cbd0bf; border-radius:18px; transition:.2s; }
+.switch-mini span::before { content:""; position:absolute; height:14px; width:14px; left:2px; top:2px; background:white; border-radius:50%; transition:.2s; }
+.switch-mini input:checked + span { background:var(--brand); }
+.switch-mini input:checked + span::before { transform:translateX(14px); }
+.bar-row.excluded { opacity:0.4; }
+.bar-row.excluded .bar-fill { background:#cbd0bf !important; }
+
+#comp-live-banner { display:none; background:linear-gradient(135deg,var(--brand-dark) 0%,var(--brand) 100%); color:white; padding:1.25rem 1.75rem; border-radius:14px; margin-bottom:1rem; box-shadow:0 6px 20px rgba(0,0,0,0.15); position:sticky; top:108px; z-index:50; }
+#comp-live-banner .live-row { display:flex; align-items:center; justify-content:space-between; gap:1.5rem; flex-wrap:wrap; }
+#comp-live-banner .label { font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; opacity:0.85; margin-bottom:0.2rem; }
+#comp-live-banner .num-row { display:flex; align-items:baseline; gap:0.6rem; }
+#comp-live-banner .live-num { font-size:2.4rem; font-weight:700; letter-spacing:-0.03em; line-height:1; transition:transform 0.18s; }
+#comp-live-banner .delta { font-size:0.85rem; opacity:0.85; }
+#comp-live-banner .help { font-size:0.78rem; opacity:0.9; line-height:1.5; max-width:340px; }
+
+.mode-toggle { display:inline-flex; background:var(--white); border:1px solid var(--gray-border); border-radius:10px; padding:3px; margin-bottom:1.25rem; }
+.mode-toggle button { padding:0.45rem 1rem; font-size:0.8rem; font-weight:600; border:none; background:transparent; color:var(--gray); border-radius:8px; cursor:pointer; font-family:'DM Sans',sans-serif; }
+.mode-toggle button.active { background:var(--brand); color:white; }
+
+.impact-card { background:var(--white); border:1px solid var(--gray-border); border-radius:14px; padding:1.5rem; }
+.impact-card.highlight { border-color:var(--brand); }
+.impact-label { font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:var(--gray); margin-bottom:0.75rem; }
+.impact-compare { display:flex; align-items:center; gap:1rem; margin-bottom:0.75rem; }
+.impact-before, .impact-after { text-align:center; flex:1; }
+.impact-arrow { font-size:1.2rem; color:var(--brand); }
+.impact-val { font-size:1.6rem; font-weight:800; font-family:'DM Mono',monospace; letter-spacing:-0.03em; line-height:1; }
+.impact-val.before { color:var(--gray); }
+.impact-val.after { color:var(--green); }
+.impact-sub { font-size:0.72rem; color:var(--gray); margin-top:0.3rem; }
+.impact-delta { font-size:0.78rem; font-weight:700; background:var(--green-light); color:var(--green); padding:0.25rem 0.65rem; border-radius:20px; display:inline-block; }
+.metrics-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.5rem; }
+.scale-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-bottom:1.5rem; }
+.scale-card { background:var(--gray-light); border-radius:12px; padding:1.25rem; text-align:center; }
+.scale-card.featured { background:var(--brand-light); border:1.5px solid var(--brand-mid); }
+.scale-val { font-family:'DM Mono',monospace; font-size:1.8rem; font-weight:700; color:var(--brand); letter-spacing:-0.03em; }
+.scale-label { font-size:0.78rem; color:var(--gray); margin-top:0.3rem; line-height:1.4; }
+.time-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+.time-card { background:var(--white); border:1px solid var(--gray-border); border-radius:12px; padding:1.25rem; }
+.time-icon { font-size:1.4rem; margin-bottom:0.5rem; }
+.time-title { font-size:0.9rem; font-weight:700; color:var(--text); margin-bottom:0.3rem; }
+.time-desc { font-size:0.78rem; color:var(--gray); line-height:1.45; }
+.op-control { display:flex; align-items:center; gap:0.5rem; margin-bottom:1rem; flex-wrap:wrap; }
+.op-control label { font-size:0.78rem; font-weight:500; color:var(--gray); width:140px; }
+.ctrl-btn { width:32px; height:32px; border-radius:50%; border:2px solid var(--brand); background:white; color:var(--brand); font-size:1.1rem; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; font-family:'DM Sans',sans-serif; }
+.ctrl-btn:hover { background:var(--brand); color:white; }
+.ctrl-val-op { font-size:1.2rem; font-weight:700; color:var(--brand); min-width:4rem; text-align:center; font-family:'DM Mono',monospace; }
+
+.methods-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; }
+.method-card { background:var(--white); border:1px solid var(--gray-border); border-radius:12px; overflow:hidden; }
+.method-head { background:var(--brand); color:white; padding:0.875rem 1rem; font-weight:700; font-size:0.9rem; }
+.method-body { padding:1rem; }
+.method-desc { font-size:0.8rem; color:var(--gray); margin-bottom:0.875rem; line-height:1.5; font-weight:500; text-align:center; }
+.vant { font-size:0.78rem; color:var(--green); font-weight:600; margin-bottom:0.2rem; }
+.method-text { font-size:0.76rem; color:var(--gray); line-height:1.45; }
+
+.audit-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; }
+.ticket-card { background:var(--white); border:1px solid var(--gray-border); border-radius:14px; overflow:hidden; }
+.ticket-head { padding:0.875rem 1.25rem; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--gray-border); background:var(--gray-light); }
+.ticket-tag-label { font-size:0.72rem; font-weight:700; font-family:'DM Mono',monospace; color:var(--gray); letter-spacing:0.02em; }
+.ticket-badge { font-size:0.68rem; font-weight:700; padding:0.2rem 0.6rem; border-radius:20px; white-space:nowrap; }
+.ticket-badge.edicao { background:var(--ch-orange-light); color:var(--ch-orange); }
+.ticket-badge.visualizacao { background:var(--blue-light); color:var(--blue); }
+.ticket-badge.conteudo { background:var(--brand-light); color:var(--brand-dark); }
+.ticket-badge.n3 { background:var(--purple-light); color:var(--purple); }
+.ticket-body { padding:1.25rem; }
+.ticket-chat { margin-bottom:1rem; }
+.msg-bubble { font-size:0.8rem; line-height:1.55; padding:0.6rem 0.85rem; border-radius:12px 12px 12px 4px; background:#f0f2f5; color:var(--text); display:inline-block; max-width:100%; }
+.msg-bubble.agent { background:var(--brand-light); color:var(--brand-dark); border-radius:12px 12px 4px 12px; margin-top:0.4rem; }
+.msg-who { font-size:0.65rem; color:var(--gray); margin-top:0.25rem; }
+.ticket-why { background:var(--gray-light); border-radius:8px; padding:0.75rem 1rem; font-size:0.78rem; color:var(--gray); line-height:1.55; border-left:3px solid var(--brand); }
+.ticket-why strong { color:var(--brand-dark); }
+.audit-filter-bar { display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-bottom:1.25rem; }
+.audit-filter-bar .filter-label { font-size:0.78rem; font-weight:600; color:var(--gray); margin-right:0.25rem; }
+.filter-btn { padding:0.3rem 0.85rem; border-radius:20px; font-size:0.78rem; font-weight:600; cursor:pointer; border:1.5px solid var(--gray-border); background:white; color:var(--gray); transition:all 0.15s; font-family:'DM Sans',sans-serif; white-space:nowrap; }
+.filter-btn:hover { border-color:var(--brand); color:var(--brand); }
+.filter-btn.active { background:var(--brand); border-color:var(--brand); color:white; }
+.filter-btn.edicao.active { background:var(--ch-orange); border-color:var(--ch-orange); color:white; }
+.filter-btn.viz.active { background:var(--blue); border-color:var(--blue); color:white; }
+.filter-btn.cont.active { background:var(--brand); border-color:var(--brand); color:white; }
+.filter-btn.n3.active { background:var(--purple); border-color:var(--purple); color:white; }
+.audit-count { font-size:0.78rem; color:var(--gray); margin-left:auto; }
+.ticket-card.hidden { display:none; }
+
+.roi-grid { display:grid; grid-template-columns:1fr 1.4fr; gap:1.25rem; }
+.roi-input { background:var(--white); border:1px solid var(--gray-border); border-radius:14px; padding:1.5rem; }
+.roi-input h4 { font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--gray); margin-bottom:1rem; }
+.roi-field { margin-bottom:1rem; }
+.roi-field label { display:block; font-size:0.78rem; font-weight:500; color:var(--text); margin-bottom:0.35rem; }
+.roi-field input { width:100%; padding:0.55rem 0.75rem; font-family:'DM Sans',sans-serif; font-size:0.9rem; border:1px solid var(--gray-border); border-radius:8px; background:white; color:var(--text); }
+.roi-output { background:linear-gradient(135deg,var(--dark) 0%,#1f3d10 100%); color:white; border-radius:14px; padding:1.75rem; }
+.roi-output h4 { font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--brand-mid); margin-bottom:0.5rem; }
+.roi-period { display:inline-flex; background:rgba(255,255,255,0.08); border-radius:8px; padding:3px; margin-bottom:1.25rem; }
+.roi-period button { padding:0.35rem 0.85rem; font-size:0.75rem; font-weight:600; border:none; background:transparent; color:rgba(255,255,255,0.7); border-radius:6px; cursor:pointer; font-family:'DM Sans',sans-serif; }
+.roi-period button.active { background:var(--brand); color:white; }
+.roi-result { background:rgba(255,255,255,0.08); border-radius:10px; padding:1rem 1.25rem; margin-bottom:0.75rem; display:flex; justify-content:space-between; align-items:center; }
+.roi-result.feat { background:rgba(255,255,255,0.18); border:1px solid rgba(255,255,255,0.3); }
+.roi-result .lbl { font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--brand-mid); display:block; margin-bottom:0.2rem; }
+.roi-result .desc { font-size:0.7rem; color:rgba(255,255,255,0.7); }
+.roi-result .val { font-family:'DM Mono',monospace; font-size:1.4rem; font-weight:700; color:white; }
+.roi-result.feat .val { color:var(--brand); font-size:1.6rem; }
+
+@media(max-width:768px) {
+  .hero-grid { grid-template-columns:1fr 1fr; }
+  .tag-grid { grid-template-columns:1fr; }
+  .methods-grid { grid-template-columns:1fr 1fr; }
+  .bar-label { width:130px; font-size:0.72rem; }
+  .audit-grid { grid-template-columns:1fr; }
+  .metrics-grid { grid-template-columns:1fr; }
+  .roi-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body><header class="site-header">
+<div class="logos">
+<div class="logo-client"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOAAAAA7CAMAAABVCnY/AAABdFBMVEUAAAB4eHh5eXmAgIB6enp5eXl6enp6enp5eXl5eXksu8c8r+p6enp6enp4eHg5r+h6enp5eXl6enowr995eXl5eXk1s9Y+rup6eno0s9E9r+k9r+ottsE9r+p5eXktt8JAr+83sto1stU9r+k9r+o8r+o9r+wut8wst7sttr40s9Q4r+86sOE9r+o0s9Mstr07sOk5sN43stktt78ytdQ0s9Ert7o2stY6sOI9r+kxtMsvtsErt7s6sOI4sds2s9g3stozs9I6sOE2stcwtcUxtMo2s9Y4sOMwr+88r+YytM0ztM8wtsYzs9J6enott747sOIwtMkttsEzs9AztcwytcowtcUwtcc6sOQytMwttr44r+U8r+gttr45sd4tt7s+r+t7e3t4eHg6sd53d3d6eno+r+o0s9I2s9U8sOU6seA5st04stoztNAutsE7sOM3stgtt70ytMw8sOcxtcout78st7sxtccwtsQrt7kruLgwtcXAKH5DAAAAZXRSTlMAQMAQgPBgMOCgEMCQRSAwsdB/EHBQQPDPwOBgUNCvMBC/8LCQcFAg8LBQIMCgoKBA8HBgMNDQsKCAgPDg0NCAYGDg4NCgkFAQ8PDg4LCfkIBwQPDw8PDAkJBvINDAkIB/TzWwLV1fLEIAAAhPSURBVGje3ZpZW9pAFIYnBEIMFLAKRUuxWqu1tmhdumhbtba1+77vKwmoQVBQ2z/fMwPMGqAPfXoRvhuTzEDyMt+cc2YMaqOBldELm6NzA6hHtTq2tbW1ubl5YQP1ogYuOTs7GLBYLF6+g3pOqXXHAb7rqfffi8XSjTjqMS3ZtoNHMAXHcxdKpcIV1EuaHAK+xds7W6PkNH6tVChETqKe0dl727Z9G63v7KQaV94UCrt3J1BvyLpV2d5+nkJrzs4ovbhxd3c3P94TgzjyAPgeWggNOTtn2eWTkd18/kQPxJqne5XKi6dwsOA460LL6TzoNPK3rNd7e5XFBXyYc5w5sTF+AghP+dqmmVf7e3tvEdGY48g12slxIDw2i/wq6/Hv/f2XGUS0ZjuX1C4TxwBxHPlTIzcPfu+/thpnDx1nFamajuT9Gmveue7B76d0NG17zLvfFWxT/8Uaawr4bo6wXG87OeSt+LAPY82zM1XXnbHYhZxtr7XqfPI8EA77KtY8Lleryxn+yn2bxVBVx3Gs+YL+n3RN09o0h9s2Q6MuRpeLtXL546RQbdv2Imqj6RM41kzLj3U0wBQ1YqzlWzqd/kaOEoFAVkeSotCfXtSN7E8iMxpGqmKD6TbN2iOTNIayBuM7A3yfpXIbF9tMs6efnIpE8g1FIpHxL8M41kjRNPBTVDZM7wtnR+hRFokahGuDzZOkyX9DTCYIhrjmR7oEzz+B2Rhk6+ph7eoIEvXWtpt1aOrTtWIJlktQbCs6gXglfyoyeEBGEyRHPH2iedInfkHIED2SlprDgnNDXnd/9+vwqoUkwXqQWHYhdwH2LBqAxyJEPOFx4cfFD5rUiILBBE/IASLckOR/dngsU28AEHcGiLvD9cEyZL5QVEOk2cQnmsQXCmLmmNFPP3vx1yHzJ4sxNh680fqezLXLp2cFN07PTlw5TypTGVDnHpwgxhRAvZ/+8vShm6d9wjPrUfwNHAJ+6gSbrEHcO0ZPMXAf7Wv8bHzvLxhBBXDbHkIDuZ36rlqrPafjkCxkQKFDH74jA+R/6bTOdzI4k5v8tDMwAu0aZQSsOa22MteYdcDaRcmjCwCYGoM9mfXV1RtFGELv2gyGsC0gMuEWDFB4riw9Zo+lh7ixVZ86RueqcEuDfTigNCaJRWtliTC1bS86jjM2h8ieE8zB4165AqKMAqiERwYoPna0Pppw1K9zsEEkyqQ2R310NAXTmuxeUnIMkR/kMQBSQgZow2qikeoHzkGQoYTCCni8JSDl0higOJkMZcxMDwKDphBdtCBr1pqxq19Or/B9kAZhDp4pV6+OSIAOlwgvQxRVXQpRJt4VIAML8GEyJhFQrACdoJrSTL1g4gP19nCTM4e1Z0C4/EwEXOG7Xi4U7sZVhw4rnld/35gMSK1p6mJcMGj+kKsH6mukqL8ZZshPpdJrCM0c1uYnL0Kx/Y4HfCj2vVbY/eDh0A6AOCGwOahMT5NOQBpPiV2Vb9UIqeRB9iEGI6lu78xhbQpZH13XnbK4KCp2PQeJ/oqHQ7tIE6yRpjE2VkcVBZpPbnJRUr2p5g1IghbUokD22D04eDBC8+CiMoK7+VnFoe0AY1nvRM/yPbUkA/SWQZ62JaDWAXCmVpuHP5ll2LJYspqVjLBaukNq0WHFoeq9Gvp6NOtRqqkmRX8FOPhvgJlaeYqskW7CptMDEmtypNhm2igUzn8QS88IOFS9l1IqC4BqZRyVAAOeCrcHDLcFpB4FLe3DtuGtSbynZuekKBqfFTx5Ep91AOzTkQSorgsMKV62VvdzEM2Uy/PNnTXY+L23ZOE9pwHOoaUC0ET4ITzOO1QFNGHBC3gCoBJjojTN00vK+k/gN9Wric6AzKNkEF9WKtv3ckNCInxSKrxBSBjCU4pD1SgqAcoZMgGX+bLbUFKZUpbqnuPaERBBnqelmrX0orKNKxk2hO9Lpbvv69Nugjn0GOoSkJWgJNA84i8mWgMmveqAGGZoD0g9SjV56x6pRdcvraymUhtPLt8olZ40bHmKOfR894C62fRmH79bYaoelcq7Pq9hDXcGzJSrU3yDtbZoO47TXA/C/+jrK0LYTJumDp3oCpAt6lk2DLPEoSIg70qHXyN1BGQeZVqYuzRG37IobSCicfj/GXNo14BBLj+E+Q2LkIcLozpvx7QaYoy/AZypVjNIUSq1urLyCQjfcCtA6tCuATUhoyW5M0PaZQHmRxCF+BtkdWlME6gzIPHoDPLUwPVi8Rxff05Th3YJqNMxYx8L8gXqUW6L1MT4wjIyTTHCAbqh0REQnakut+Db3LyBwynzKHVol4Bkz0n2mdYgIoSh6FdN17TBbIichaX6NTCohWOakeUaOwNOVd1MC74LXL6Lw7YvdWh3gFEl2+kYOUbHUFJ/TOwqyKTwnQDnq66HRxeubwl8JI5Sh3YFmBQjJdtmo10FBlPO/EaIaw3q6G8BraqrevQsvI0n8iH4x9JsC4ciA8riFoA/EolEmAxBIhBIeH6SkSSjZmPwokmPdGgkgJE4lR/bMKnJJfFfO+UqHp3D76oxPlaCEof+X+larF1zWGbprHnXnVHfNmxsrEmTEBzqv7eeLNddFu0JlQzdWBMnIXao/yR41MrhapuuecV17hXsUP9p3j241Txeew58QwMt3kEY9qNDiUdfNZLDECyXns95d5vI5/3pUPDowUGGLJYq+G28SeStOAY8hfyoefweyeTbPeC7f7Z1t3zenw4FPTj4jTedKi+WpAb5PaBh5E+NNAAXh+oarescUaQu8u6BL9/kIoSvCCCegza/ohdfQhj2LR9C1tPXL/EcBEBMyFb0DPDEaZ+9xPUHdvIr22oJF1cAAAAASUVORK5CYII=" alt="Pixeon"></div>
+<div class="logo-sep"></div>
+<div class="logo-ch" aria-label="Cloud Humans">
+<svg viewBox="0 0 200 50" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cloud Humans logo">
+<g>
+<circle cx="22" cy="20" r="13" fill="#FFD9C2"/>
+<circle cx="16" cy="30" r="13" fill="#FFB082"/>
+<circle cx="28" cy="33" r="12" fill="#FF7A2E"/>
+</g>
+<text x="55" y="22" font-family="'DM Sans', sans-serif" font-weight="700" font-size="17" fill="#0d2900" letter-spacing="-0.5">cloud</text>
+<text x="55" y="42" font-family="'DM Sans', sans-serif" font-weight="700" font-size="17" fill="#0d2900" letter-spacing="-0.5">humans</text>
+</svg>
+</div>
+</div>
+<div class="header-badge">Diagnóstico Comercial · 1,415 conversas analisadas</div>
+</header><nav class="nav-tabs">
+<button class="nav-tab active" onclick="showTab('visao-geral',this)">Visão geral</button>
+<button class="nav-tab" onclick="showTab('composicao',this)">Composição da base</button>
+<button class="nav-tab" onclick="showTab('impacto',this)">Impacto operacional</button>
+<button class="nav-tab" onclick="showTab('operacao',this)">Alinhamento operacional</button>
+<button class="nav-tab" onclick="showTab('auditoria',this)">Amostras de auditoria</button>
+</nav><main class="main">
+<div id="visao-geral" class="tab-content active">
+<div class="section-header">
+<div class="section-title">Diagnóstico Comercial — Pixeon</div>
+<div class="section-subtitle">1,415 conversas analisadas · 51 macro-temas consolidados · Fev–Mai 2026</div>
+<div class="section-rule"></div>
+</div>
+
+<div class="sc-sel-row">
+<span style="font-size:0.8rem;font-weight:600;color:var(--gray)">Cenário:</span>
+<button class="sc-sel-btn" id="sel-Conservador" onclick="setHeroScenario('Conservador')">Conservador</button>
+<button class="sc-sel-btn active" id="sel-Realista" onclick="setHeroScenario('Realista')">Realista</button>
+<button class="sc-sel-btn" id="sel-Otimista" onclick="setHeroScenario('Otimista')">Otimista</button>
+<span style="width:1px;height:20px;background:var(--gray-border);margin:0 0.25rem"></span>
+<button class="sc-sel-btn custom" id="sel-Customizado" onclick="setHeroScenario('Customizado')">Customizado</button>
+<span style="font-size:0.7rem;color:var(--gray);margin-left:0.5rem">↳ ajuste por tema na aba Composição</span>
+</div>
+
+<div class="hero-grid">
+<div class="hero-card featured">
+<div class="label">Teto de automação</div>
+<div class="value" id="hero-teto">88%</div>
+<div class="sub" id="hero-teto-sub">Cenário Realista</div>
+<div class="accent-bar"></div>
+</div>
+<div class="hero-card">
+<div class="label">Tickets analisados</div>
+<div class="value">1,415</div>
+<div class="sub">51 temas · Fev–Mai 2026</div>
+<div class="accent-bar"></div>
+</div>
+<div class="hero-card">
+<div class="label">Conteúdo</div>
+<div class="value" style="color:#22BC9F" id="card-cont-pct">78%</div>
+<div class="sub"><span id="card-cont-n">1,101</span> tickets · <span style="font-weight:700;color:#22BC9F">teto 100%</span></div>
+<div class="accent-bar" style="background:#22BC9F"></div>
+</div>
+<div class="hero-card">
+<div class="label">Edição</div>
+<div class="value" style="color:#FF8C42" id="card-edicao-pct">17%</div>
+<div class="sub"><span id="card-edicao-n">235</span> tickets · <span style="font-weight:700;color:#FF8C42">teto 40–75%</span></div>
+<div class="accent-bar" style="background:#FF8C42"></div>
+</div>
+<div class="hero-card">
+<div class="label">Visualização</div>
+<div class="value" style="color:#3B82F6" id="card-visu-pct">2%</div>
+<div class="sub"><span id="card-visu-n">28</span> tickets · <span style="font-weight:700;color:#3B82F6">teto 60–85%</span></div>
+<div class="accent-bar" style="background:#3B82F6"></div>
+</div>
+<!-- legado: card edviz oculto, ids preservados pro JS não quebrar -->
+<div style="display:none">
+<span id="card-edviz-pct">19%</span>
+<span id="card-edviz-n">263</span>
+</div>
+<div class="hero-card" style="border:2px solid #8B5CF6;background:#F3EEFE">
+<div class="label" style="color:#8B5CF6">⚠ Humano obrigatório</div>
+<div class="value" style="color:#8B5CF6" id="card-n3-pct">3.6%</div>
+<div class="sub" style="color:#8B5CF6;font-weight:600"><span id="card-n3-n">51</span> tickets · escalonamento</div>
+<div class="accent-bar" style="background:#8B5CF6"></div>
+</div>
+</div>
+
+<div class="brand-info-box">
+<span style="font-size:1.2rem">📋</span>
+<div>
+<strong>Sobre a análise:</strong> Suite Pixeon de software para saúde (ERP, PACS, laboratório, radiologia) — atendimento N1 via Jira, sem bot na frente. 1.460 tickets fechados em 3 meses (~487/mês), 5 sistemas principais (SMARTCLIN, X-Clinic, SMARTHEALTH, Korus, PACS Aurora). Coleta sanitizada (PII removida), filtro de ruído pré-classificação, clustering em macro-temas via embeddings + classificação na taxonomia de 5 classes da Cloud Humans.
+</div>
+</div>
+
+<div class="section-header">
+<div class="section-title" style="font-size:1.15rem">Como classificamos os tickets</div>
+<div class="section-rule"></div>
+</div>
+<div class="tag-grid">
+<div class="tag-card"><div class="tag-name">Conteúdo</div><div class="tag-badge">100% nos 3 cenários</div><div class="tag-desc">FAQ pura — base de conhecimento resolve. "Como funciona", "qual o prazo", "o que é".</div><div class="tag-pills"><span class="pill pill-brand">Cons. 100%</span><span class="pill pill-brand">Real. 100%</span><span class="pill pill-brand">Otim. 100%</span></div></div>
+<div class="tag-card orange"><div class="tag-name">Edição</div><div class="tag-badge" style="background:var(--ch-orange-light);color:var(--ch-orange)">40% → 55% → 75%</div><div class="tag-desc">Exige escrita via API — criar usuário, cadastrar convênio, configurar agenda. Teto cresce com integrações.</div><div class="tag-pills"><span class="pill pill-orange">Cons. 40%</span><span class="pill pill-orange">Real. 55%</span><span class="pill pill-orange">Otim. 75%</span></div></div>
+<div class="tag-card blue"><div class="tag-name">Visualização</div><div class="tag-badge" style="background:var(--blue-light);color:var(--blue)">60% → 75% → 85%</div><div class="tag-desc">Consulta read-only — status, rastreio, "onde está meu pedido". Integração de leitura resolve.</div><div class="tag-pills"><span class="pill pill-blue">Cons. 60%</span><span class="pill pill-blue">Real. 75%</span><span class="pill pill-blue">Otim. 85%</span></div></div>
+<div class="tag-card purple"><div class="tag-name">Escalonado N3</div><div class="tag-badge" style="background:var(--purple-light);color:var(--purple)">0% nos 3 cenários</div><div class="tag-desc">Humano sempre — integrações 1:1 (WebService, FATURE/Tecnospeed), DBA, customizações específicas. Handoff direto para o time técnico.</div><div class="tag-pills"><span class="pill pill-purple">Cons. 0%</span><span class="pill pill-purple">Real. 0%</span><span class="pill pill-purple">Otim. 0%</span></div></div>
+</div>
+
+<div class="info-box">
+<strong>✓ Contexto Pixeon:</strong> 78% Conteúdo · 17% Edição · 2% Visualização · 3.6% N3. <em>Configuração Sistema</em> concentra 22.2% do volume; top-3 somam 47.8%. Teto de automação: <strong>86% conservador</strong> a <strong>92% otimista</strong>.
+</div>
+</div><div id="composicao" class="tab-content">
+<div class="section-header">
+<div class="section-title">Composição da base de suporte</div>
+<div class="section-subtitle">51 macro-temas consolidados · 1,415 tickets · ordenado por volume</div>
+<div class="section-rule"></div>
+</div>
+<div class="mode-toggle">
+<button class="active" onclick="setCompMode('view',this)">Visualização padrão</button>
+<button onclick="setCompMode('custom',this)">Modo Customizado</button>
+</div>
+<div id="comp-live-banner">
+<div class="live-row">
+<div>
+<div class="label">⚡ Teto Customizado (ao vivo)</div>
+<div class="num-row">
+<span class="live-num" id="live-teto">88%</span>
+<span class="delta" id="live-delta">vs. Realista padrão</span>
+</div>
+</div>
+<div class="help">Mexa os controles abaixo e veja o teto recalcular em tempo real. O mesmo número aparece na aba <strong>Visão Geral</strong>.</div>
+</div>
+</div>
+<div class="comp-section">
+<div class="comp-title">Principais temas — Pixeon</div>
+<div class="comp-sub">No modo Customizado: ajuste automatizar / classe / retenção por tema e o teto recalcula em tempo real.</div>
+<div class="bar-row" data-id="tag0" data-class="Conteúdo" data-total="314">
+<div class="bar-label">
+<span class="name">Configuração Sistema</span>
+<span class="desc">Dúvidas operacionais sobre como configurar funcionalidades padrão do ERP (SMARTCLIN/SMARTHEALTH/X-Clinic).</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:100.0%;background:#22BC9F"><span>314 tickets</span></div></div>
+<div class="bar-pct">22.2%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag0-pct">100%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag1" data-class="Conteúdo" data-total="221">
+<div class="bar-label">
+<span class="name">Faturamento e Fiscal</span>
+<span class="desc">Dúvidas sobre faturamento, emissão fiscal, RPS, tributação e procedimentos contábeis.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:70.4%;background:#22BC9F"><span>221 tickets</span></div></div>
+<div class="bar-pct">15.6%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag1-pct">100%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag2" data-class="Conteúdo" data-total="142">
+<div class="bar-label">
+<span class="name">Configuração PACS</span>
+<span class="desc">Configuração do servidor de imagens (PACS Aurora) — DICOM, viewers, distribuição de laudos.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:45.2%;background:#22BC9F"><span>142 tickets</span></div></div>
+<div class="bar-pct">10.0%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag2-pct">100%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag3" data-class="Conteúdo" data-total="95">
+<div class="bar-label">
+<span class="name">Central de Laudos</span>
+<span class="desc">Operação da Central de Laudos (Korus) — digitação, fila, distribuição e edição de laudos.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:30.3%;background:#22BC9F"><span>95 tickets</span></div></div>
+<div class="bar-pct">6.7%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag3-pct">100%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag4" data-class="Edição" data-total="68">
+<div class="bar-label">
+<span class="name">Agenda Sistema</span>
+<span class="desc">Criação/alteração de agendas, salas, disposição e bloqueios de agenda.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:21.7%;background:#FF8C42"><span>68 tickets</span></div></div>
+<div class="bar-pct">4.8%</div>
+<div class="bar-tag edicao">Edição</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" selected>Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="55" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag4-pct">55%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag5" data-class="Conteúdo" data-total="61">
+<div class="bar-label">
+<span class="name">Outros (long tail)</span>
+<span class="desc">TAGs de Conteúdo com volume baixo individual: Suporte Smart, Faturamento e Tesouraria, Solicitação de Informações, RPS e Tributação, CNES Profissionais, Tipos de Atendimento, Funcionalidades do Sistema, Prioridade Sistema.... FAQ-resolvíveis pontuais.</span>
+<div style="margin-top:0.4rem;line-height:1.6"><code style="font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--gray);background:var(--gray-light);padding:0 0.3rem;border-radius:3px">Suporte Smart 5</code> · <code style="font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--gray);background:var(--gray-light);padding:0 0.3rem;border-radius:3px">Faturamento e Tesouraria 5</code> · <code style="font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--gray);background:var(--gray-light);padding:0 0.3rem;border-radius:3px">Solicitação de Informações 5</code> · <code style="font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--gray);background:var(--gray-light);padding:0 0.3rem;border-radius:3px">RPS e Tributação 5</code> · <code style="font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--gray);background:var(--gray-light);padding:0 0.3rem;border-radius:3px">CNES Profissionais 4</code></div>
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:19.4%;background:#22BC9F"><span>61 tickets</span></div></div>
+<div class="bar-pct">4.5%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag5-pct">100%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag6" data-class="Conteúdo" data-total="58">
+<div class="bar-label">
+<span class="name">Configuração de Campos</span>
+<span class="desc">Como configurar campos exibidos em fichas, telas e relatórios.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:18.5%;background:#22BC9F"><span>58 tickets</span></div></div>
+<div class="bar-pct">4.1%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag6-pct">100%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag7" data-class="Edição" data-total="48">
+<div class="bar-label">
+<span class="name">Acesso e Permissões</span>
+<span class="desc">Criar usuário, conceder permissão, alterar senha — escrita no sistema de IAM.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:15.3%;background:#FF8C42"><span>48 tickets</span></div></div>
+<div class="bar-pct">3.4%</div>
+<div class="bar-tag edicao">Edição</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" selected>Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="55" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag7-pct">55%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag8" data-class="Edição" data-total="40">
+<div class="bar-label">
+<span class="name">Gestão de Convênios</span>
+<span class="desc">Cadastrar, alterar e configurar convênios médicos no sistema.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:12.7%;background:#FF8C42"><span>40 tickets</span></div></div>
+<div class="bar-pct">2.8%</div>
+<div class="bar-tag edicao">Edição</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" selected>Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="55" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag8-pct">55%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag9" data-class="Conteúdo" data-total="28">
+<div class="bar-label">
+<span class="name">Sistema Korus</span>
+<span class="desc">Dúvidas operacionais específicas do sistema Korus (estação de laudos).</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:8.9%;background:#22BC9F"><span>28 tickets</span></div></div>
+<div class="bar-pct">2.0%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag9-pct">100%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag10" data-class="Conteúdo" data-total="25">
+<div class="bar-label">
+<span class="name">Certificado Digital</span>
+<span class="desc">Como instalar/configurar certificado digital para assinatura e fiscal.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:8.0%;background:#22BC9F"><span>25 tickets</span></div></div>
+<div class="bar-pct">1.8%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag10-pct">100%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag11" data-class="Conteúdo" data-total="25">
+<div class="bar-label">
+<span class="name">Suporte ClickVita</span>
+<span class="desc">Dúvidas operacionais do ClickVita (portal de agendamento online).</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:8.0%;background:#22BC9F"><span>25 tickets</span></div></div>
+<div class="bar-pct">1.8%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag11-pct">100%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag12" data-class="Conteúdo" data-total="24">
+<div class="bar-label">
+<span class="name">Sistema X-Clinic Nexus</span>
+<span class="desc">Dúvidas operacionais do X-Clinic e seus módulos Nexus.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:7.6%;background:#22BC9F"><span>24 tickets</span></div></div>
+<div class="bar-pct">1.7%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag12-pct">100%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag13" data-class="Conteúdo" data-total="21">
+<div class="bar-label">
+<span class="name">Configuração de Impressoras</span>
+<span class="desc">Configurar impressoras de etiquetas, laudos e fichas.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:6.7%;background:#22BC9F"><span>21 tickets</span></div></div>
+<div class="bar-pct">1.5%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag13-pct">100%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag14" data-class="Conteúdo" data-total="20">
+<div class="bar-label">
+<span class="name">Guias TISS</span>
+<span class="desc">Geração, ajuste e validação de guias TISS para faturamento.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:6.4%;background:#22BC9F"><span>20 tickets</span></div></div>
+<div class="bar-pct">1.4%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag14-pct">100%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag15" data-class="Edição" data-total="20">
+<div class="bar-label">
+<span class="name">Configurações do Sistema</span>
+<span class="desc">Alterações em parâmetros, switches e configurações globais.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:6.4%;background:#FF8C42"><span>20 tickets</span></div></div>
+<div class="bar-pct">1.4%</div>
+<div class="bar-tag edicao">Edição</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" selected>Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="55" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag15-pct">55%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag16" data-class="Conteúdo" data-total="18">
+<div class="bar-label">
+<span class="name">Problemas Técnicos Sistema</span>
+<span class="desc">Erros técnicos pontuais — geralmente respondíveis por FAQ.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:5.7%;background:#22BC9F"><span>18 tickets</span></div></div>
+<div class="bar-pct">1.3%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag16-pct">100%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag17" data-class="Edição" data-total="17">
+<div class="bar-label">
+<span class="name">Bloqueios e Desabilitações</span>
+<span class="desc">Bloquear ou desabilitar usuário, perfil, módulo, função.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:5.4%;background:#FF8C42"><span>17 tickets</span></div></div>
+<div class="bar-pct">1.2%</div>
+<div class="bar-tag edicao">Edição</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" selected>Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="55" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag17-pct">55%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag18" data-class="Escalonado N3" data-total="15">
+<div class="bar-label">
+<span class="name">Atualizações e Suporte Técnico</span>
+<span class="desc">Suporte a patches, updates, troubleshooting de servidor — toca DBA.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:4.8%;background:#8B5CF6"><span>15 tickets</span></div></div>
+<div class="bar-pct">1.1%</div>
+<div class="bar-tag n3">Escalonado N3</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" ><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" selected>Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="0" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag18-pct">0%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag19" data-class="Edição" data-total="14">
+<div class="bar-label">
+<span class="name">Configuração de Campos e Valores</span>
+<span class="desc">Alterar tabelas paramétricas — valores, faixas, descrições.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:4.5%;background:#FF8C42"><span>14 tickets</span></div></div>
+<div class="bar-pct">1.0%</div>
+<div class="bar-tag edicao">Edição</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" selected>Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="55" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag19-pct">55%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag20" data-class="Visualização" data-total="14">
+<div class="bar-label">
+<span class="name">Itens não aparecem no sistema</span>
+<span class="desc">Diagnóstico de itens faltantes em telas/listas (consulta).</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:4.5%;background:#3B82F6"><span>14 tickets</span></div></div>
+<div class="bar-pct">1.0%</div>
+<div class="bar-tag visualizacao">Visualização</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" selected>Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="75" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag20-pct">75%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag21" data-class="Edição" data-total="13">
+<div class="bar-label">
+<span class="name">Gestão Acesso Citrix</span>
+<span class="desc">Liberar/revogar acessos via Citrix (provisionamento de conta).</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:4.1%;background:#FF8C42"><span>13 tickets</span></div></div>
+<div class="bar-pct">0.9%</div>
+<div class="bar-tag edicao">Edição</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" selected>Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="55" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag21-pct">55%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag22" data-class="Escalonado N3" data-total="13">
+<div class="bar-label">
+<span class="name">Integrações API</span>
+<span class="desc">Configurar e debugar integrações de API com terceiros (HL7/REST).</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:4.1%;background:#8B5CF6"><span>13 tickets</span></div></div>
+<div class="bar-pct">0.9%</div>
+<div class="bar-tag n3">Escalonado N3</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" ><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" selected>Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="0" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag22-pct">0%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag23" data-class="Conteúdo" data-total="12">
+<div class="bar-label">
+<span class="name">Inconsistências Sistema Faturamento</span>
+<span class="desc">Erros e diferenças em valores/contagens de faturamento.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:3.8%;background:#22BC9F"><span>12 tickets</span></div></div>
+<div class="bar-pct">0.8%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag23-pct">100%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag24" data-class="Conteúdo" data-total="12">
+<div class="bar-label">
+<span class="name">PIX configuração e problemas</span>
+<span class="desc">Configurar geração de PIX no sistema (TEF) e diagnóstico de falha.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:3.8%;background:#22BC9F"><span>12 tickets</span></div></div>
+<div class="bar-pct">0.8%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag24-pct">100%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag25" data-class="Conteúdo" data-total="11">
+<div class="bar-label">
+<span class="name">Gestão de Ordem de Serviço</span>
+<span class="desc">Operação de ordens de serviço (OS) — abrir, atribuir, fechar.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:3.5%;background:#22BC9F"><span>11 tickets</span></div></div>
+<div class="bar-pct">0.8%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag25-pct">100%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag26" data-class="Conteúdo" data-total="7">
+<div class="bar-label">
+<span class="name">Suporte Módulo Arya</span>
+<span class="desc">Dúvidas operacionais do módulo Arya (radiologia mobile).</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:2.2%;background:#22BC9F"><span>7 tickets</span></div></div>
+<div class="bar-pct">0.5%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag26-pct">100%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag27" data-class="Conteúdo" data-total="7">
+<div class="bar-label">
+<span class="name">Licenciamento Sistema</span>
+<span class="desc">Gestão de licenças, ativação e renovação.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:2.2%;background:#22BC9F"><span>7 tickets</span></div></div>
+<div class="bar-pct">0.5%</div>
+<div class="bar-tag conteudo">Conteúdo</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" selected>Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="100" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag27-pct">100%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag28" data-class="Edição" data-total="6">
+<div class="bar-label">
+<span class="name">Gestão de Altas Hospitalares</span>
+<span class="desc">Registrar alta hospitalar — escrita no prontuário.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:1.9%;background:#FF8C42"><span>6 tickets</span></div></div>
+<div class="bar-pct">0.4%</div>
+<div class="bar-tag edicao">Edição</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" selected>Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="55" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag28-pct">55%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag29" data-class="Edição" data-total="6">
+<div class="bar-label">
+<span class="name">Conflitos de Dados Cadastrais</span>
+<span class="desc">Resolver duplicações, divergências e correções de cadastro.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:1.9%;background:#FF8C42"><span>6 tickets</span></div></div>
+<div class="bar-pct">0.4%</div>
+<div class="bar-tag edicao">Edição</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" selected>Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="55" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag29-pct">55%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag30" data-class="Escalonado N3" data-total="5">
+<div class="bar-label">
+<span class="name">Backup e Armazenamento</span>
+<span class="desc">Configurar/diagnosticar backups e volumetria de storage.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:1.6%;background:#8B5CF6"><span>5 tickets</span></div></div>
+<div class="bar-pct">0.4%</div>
+<div class="bar-tag n3">Escalonado N3</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" ><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" selected>Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="0" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag30-pct">0%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag31" data-class="Escalonado N3" data-total="5">
+<div class="bar-label">
+<span class="name">Execução Dbsync</span>
+<span class="desc">Execução e troubleshooting de sincronização de banco (Dbsync).</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:1.6%;background:#8B5CF6"><span>5 tickets</span></div></div>
+<div class="bar-pct">0.4%</div>
+<div class="bar-tag n3">Escalonado N3</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" ><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" selected>Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="0" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag31-pct">0%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag32" data-class="Visualização" data-total="3">
+<div class="bar-label">
+<span class="name">Gráficos Lab</span>
+<span class="desc">Consultar gráficos e dashboards do laboratório.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:1.0%;background:#3B82F6"><span>3 tickets</span></div></div>
+<div class="bar-pct">0.2%</div>
+<div class="bar-tag visualizacao">Visualização</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" selected>Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="75" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag32-pct">75%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag33" data-class="Visualização" data-total="3">
+<div class="bar-label">
+<span class="name">Prazo de Entrega</span>
+<span class="desc">Consultar prazo de entrega de exames/laudos.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:1.0%;background:#3B82F6"><span>3 tickets</span></div></div>
+<div class="bar-pct">0.2%</div>
+<div class="bar-tag visualizacao">Visualização</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" selected>Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="75" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag33-pct">75%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag34" data-class="Edição" data-total="2">
+<div class="bar-label">
+<span class="name">Gestão contas analíticas</span>
+<span class="desc">Criar/manter contas analíticas do plano contábil.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:0.6%;background:#FF8C42"><span>2 tickets</span></div></div>
+<div class="bar-pct">0.1%</div>
+<div class="bar-tag edicao">Edição</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" selected>Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="55" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag34-pct">55%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag35" data-class="Visualização" data-total="2">
+<div class="bar-label">
+<span class="name">Consulta de Resultados</span>
+<span class="desc">Localizar/consultar resultados de exames.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:0.6%;background:#3B82F6"><span>2 tickets</span></div></div>
+<div class="bar-pct">0.1%</div>
+<div class="bar-tag visualizacao">Visualização</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" selected>Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="75" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag35-pct">75%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag36" data-class="Visualização" data-total="2">
+<div class="bar-label">
+<span class="name">Localizar número do lote</span>
+<span class="desc">Consultar/localizar número de lote de faturamento ou exame.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:0.6%;background:#3B82F6"><span>2 tickets</span></div></div>
+<div class="bar-pct">0.1%</div>
+<div class="bar-tag visualizacao">Visualização</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" selected>Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="75" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag36-pct">75%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag37" data-class="Escalonado N3" data-total="2">
+<div class="bar-label">
+<span class="name">Configuração Módulos Laboratoriais</span>
+<span class="desc">Configuração específica de módulos laboratoriais.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:0.6%;background:#8B5CF6"><span>2 tickets</span></div></div>
+<div class="bar-pct">0.1%</div>
+<div class="bar-tag n3">Escalonado N3</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" ><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" selected>Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="0" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag37-pct">0%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag38" data-class="Escalonado N3" data-total="2">
+<div class="bar-label">
+<span class="name">Configuração Workspace</span>
+<span class="desc">Configurar workspace/desktop do usuário (env específico).</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:0.6%;background:#8B5CF6"><span>2 tickets</span></div></div>
+<div class="bar-pct">0.1%</div>
+<div class="bar-tag n3">Escalonado N3</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" ><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" selected>Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="0" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag38-pct">0%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag39" data-class="Escalonado N3" data-total="2">
+<div class="bar-label">
+<span class="name">Múltiplas instâncias módulos</span>
+<span class="desc">Operar múltiplas instâncias do mesmo módulo simultaneamente.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:0.6%;background:#8B5CF6"><span>2 tickets</span></div></div>
+<div class="bar-pct">0.1%</div>
+<div class="bar-tag n3">Escalonado N3</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" ><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" selected>Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="0" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag39-pct">0%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag40" data-class="Escalonado N3" data-total="2">
+<div class="bar-label">
+<span class="name">Cálculos automáticos LABLINK</span>
+<span class="desc">Configurar/debugar cálculos automáticos no LABLINK.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:0.6%;background:#8B5CF6"><span>2 tickets</span></div></div>
+<div class="bar-pct">0.1%</div>
+<div class="bar-tag n3">Escalonado N3</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" ><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" selected>Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="0" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag40-pct">0%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag41" data-class="Edição" data-total="1">
+<div class="bar-label">
+<span class="name">Remover amostra folha</span>
+<span class="desc">Remover amostra de folha laboratorial.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:0.3%;background:#FF8C42"><span>1 tickets</span></div></div>
+<div class="bar-pct">0.1%</div>
+<div class="bar-tag edicao">Edição</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" selected>Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="55" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag41-pct">55%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag42" data-class="Visualização" data-total="1">
+<div class="bar-label">
+<span class="name">Volumetria Drive Aurora</span>
+<span class="desc">Consultar volumetria de armazenamento Aurora.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:0.3%;background:#3B82F6"><span>1 tickets</span></div></div>
+<div class="bar-pct">0.1%</div>
+<div class="bar-tag visualizacao">Visualização</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" selected>Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="75" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag42-pct">75%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag43" data-class="Escalonado N3" data-total="1">
+<div class="bar-label">
+<span class="name">Fature Tecnospeed</span>
+<span class="desc">Integração FATURE × Tecnospeed (NFe/NFSe).</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:0.3%;background:#8B5CF6"><span>1 tickets</span></div></div>
+<div class="bar-pct">0.1%</div>
+<div class="bar-tag n3">Escalonado N3</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" ><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" selected>Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="0" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag43-pct">0%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag44" data-class="Escalonado N3" data-total="1">
+<div class="bar-label">
+<span class="name">Determinação GVE 20/03</span>
+<span class="desc">Caso específico GVE — análise individual.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:0.3%;background:#8B5CF6"><span>1 tickets</span></div></div>
+<div class="bar-pct">0.1%</div>
+<div class="bar-tag n3">Escalonado N3</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" ><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" selected>Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="0" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag44-pct">0%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag45" data-class="Visualização" data-total="1">
+<div class="bar-label">
+<span class="name">Vigência Contrato</span>
+<span class="desc">Consultar/alterar vigência de contrato de paciente.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:0.3%;background:#3B82F6"><span>1 tickets</span></div></div>
+<div class="bar-pct">0.1%</div>
+<div class="bar-tag visualizacao">Visualização</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" selected>Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="75" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag45-pct">75%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag46" data-class="Escalonado N3" data-total="1">
+<div class="bar-label">
+<span class="name">WebService HPARDINI</span>
+<span class="desc">Integração WebService com HPARDINI (laudos terceirizados).</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:0.3%;background:#8B5CF6"><span>1 tickets</span></div></div>
+<div class="bar-pct">0.1%</div>
+<div class="bar-tag n3">Escalonado N3</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" ><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" selected>Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="0" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag46-pct">0%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag47" data-class="Escalonado N3" data-total="1">
+<div class="bar-label">
+<span class="name">Erro Webservice Bradesco</span>
+<span class="desc">Erro em webservice do Bradesco — análise de falha de comunicação.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:0.3%;background:#8B5CF6"><span>1 tickets</span></div></div>
+<div class="bar-pct">0.1%</div>
+<div class="bar-tag n3">Escalonado N3</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" ><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" selected>Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="0" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag47-pct">0%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag48" data-class="Visualização" data-total="1">
+<div class="bar-label">
+<span class="name">Número de protocolo</span>
+<span class="desc">Gerar/consultar número de protocolo de atendimento.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:0.3%;background:#3B82F6"><span>1 tickets</span></div></div>
+<div class="bar-pct">0.1%</div>
+<div class="bar-tag visualizacao">Visualização</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" selected>Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="75" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag48-pct">75%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag49" data-class="Visualização" data-total="1">
+<div class="bar-label">
+<span class="name">Via de Acesso Centro Cirúrgico</span>
+<span class="desc">Configurar via de acesso (entrada) no Centro Cirúrgico.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:0.3%;background:#3B82F6"><span>1 tickets</span></div></div>
+<div class="bar-pct">0.1%</div>
+<div class="bar-tag visualizacao">Visualização</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" checked><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" selected>Visualização</option>
+<option value="Escalonado N3" >Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="75" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag49-pct">75%</span>
+</div>
+</div>
+</div><div class="bar-row" data-id="tag50" data-class="Escalonado N3" data-total="1">
+<div class="bar-label">
+<span class="name">Sintaxe CASE</span>
+<span class="desc">Sintaxe de CASE em scripts SQL custom — análise individual.</span>
+
+</div>
+<div class="bar-track-wrap">
+<div class="bar-track" style="flex:1"><div class="bar-fill" style="width:0.3%;background:#8B5CF6"><span>1 tickets</span></div></div>
+<div class="bar-pct">0.1%</div>
+<div class="bar-tag n3">Escalonado N3</div>
+<div class="bar-customize" style="display:none">
+<label class="switch-mini" title="Automatizar"><input type="checkbox" data-action="include" ><span></span></label>
+<select data-action="cls" title="Classe">
+<option value="Conteúdo" >Conteúdo</option>
+<option value="Edição" >Edição</option>
+<option value="Visualização" >Visualização</option>
+<option value="Escalonado N3" selected>Escalonado N3</option>
+</select>
+<input type="range" min="0" max="100" step="5" value="0" data-action="ret" title="Retenção %">
+<span class="ret-pct" data-id="tag50-pct">0%</span>
+</div>
+</div>
+</div>
+</div>
+</div><div id="impacto" class="tab-content">
+<div class="section-header">
+<div class="section-title">Impacto operacional</div>
+<div class="section-subtitle">Calculadora dinâmica baseada no cenário selecionado</div>
+<div class="section-rule"></div>
+</div>
+<div class="mode-toggle">
+<button class="active" onclick="setImpactMode('qual',this)">Impacto qualitativo</button>
+<button onclick="setImpactMode('roi',this)">Modo ROI</button>
+</div>
+<div id="impact-qual">
+<div class="op-control">
+<label>Tickets/mês</label>
+<button class="ctrl-btn" onclick="changeOp('vol',-500)">−</button>
+<span class="ctrl-val-op" id="op-vol">587</span>
+<button class="ctrl-btn" onclick="changeOp('vol',500)">+</button>
+</div>
+<div class="op-control">
+<label>1ª resposta (h)</label>
+<button class="ctrl-btn" onclick="changeOp('ttr',-1)">−</button>
+<span class="ctrl-val-op" id="op-ttr">4</span>
+<button class="ctrl-btn" onclick="changeOp('ttr',1)">+</button>
+</div>
+<div class="op-control">
+<label>Resolução (h)</label>
+<button class="ctrl-btn" onclick="changeOp('trt',-1)">−</button>
+<span class="ctrl-val-op" id="op-trt">24</span>
+<button class="ctrl-btn" onclick="changeOp('trt',1)">+</button>
+</div>
+<div class="op-control">
+<label>CSAT atual (%)</label>
+<button class="ctrl-btn" onclick="changeOp('csat',-2)">−</button>
+<span class="ctrl-val-op" id="op-csat">75</span>
+<button class="ctrl-btn" onclick="changeOp('csat',2)">+</button>
+</div>
+<div class="metrics-grid" id="metricsGrid"></div>
+<div style="font-size:0.95rem;font-weight:700;color:var(--text);margin:1.5rem 0 0.75rem">📈 Capacidade de escalar</div>
+<div class="scale-grid" id="scaleGrid"></div>
+<div style="font-size:0.95rem;font-weight:700;color:var(--text);margin:1.5rem 0 0.75rem">⏱️ Tempo do time liberado</div>
+<div class="time-grid" id="timeGrid"></div>
+</div>
+<div id="impact-roi" style="display:none">
+<div class="roi-grid">
+<div class="roi-input">
+<h4>Inputs</h4>
+<div class="roi-field"><label>Volume mensal de tickets</label><input type="number" id="roi-vol" value="587"></div>
+<div class="roi-field"><label>Custo por ticket resolvido (R$)</label><input type="text" id="roi-price"><div style="font-size:0.7rem;color:var(--gray);margin-top:0.3rem">Auto-calculado pela tabela de preços ClaudIA conforme volume. Você pode editar.</div></div>
+<div class="roi-field"><label>Custo de setup (R$)</label><input type="number" id="roi-setup" value="40000"></div>
+<div class="roi-field"><label>Teto aplicado</label><input type="text" id="roi-teto" readonly style="background:var(--gray-light)"></div>
+</div>
+<div class="roi-output">
+<h4>Resultados</h4>
+<div class="roi-period"><button class="active" onclick="setRoiPeriod('mes',this)">Por mês</button><button onclick="setRoiPeriod('ano',this)">Por ano</button></div>
+<div class="roi-result feat"><div><span class="lbl">Tickets resolvidos pela ClaudIA</span><span class="desc">com base no teto aplicado</span></div><span class="val" id="roi-resolvidos">—</span></div>
+<div class="roi-result"><div><span class="lbl">Custo variável da ClaudIA</span><span class="desc">tickets × preço/ticket</span></div><span class="val" id="roi-custo">—</span></div>
+<div class="roi-result"><div><span class="lbl">Custo por ticket resolvido</span><span class="desc">incluindo amortização de setup (12m)</span></div><span class="val" id="roi-cpt">—</span></div>
+<div class="roi-result"><div><span class="lbl">Tickets residuais (humanos)</span><span class="desc">complexidade alta / N3</span></div><span class="val" id="roi-residual">—</span></div>
+</div>
+</div>
+</div>
+</div><div id="operacao" class="tab-content">
+<div class="section-header">
+<div class="section-title">Alinhamento operacional</div>
+<div class="section-subtitle">Como construir a base de conhecimento da ClaudIA pra Pixeon</div>
+<div class="section-rule"></div>
+</div>
+<div class="methods-grid">
+<div class="method-card"><div class="method-head">📋 Diagnóstico → IDS</div><div class="method-body"><div class="method-desc">O próprio output deste relatório vira a primeira leva de IDS</div><div class="vant">✓ Cobertura imediata</div><div class="method-text">Os conteúdos canônicos gerados aqui (perguntas + respostas) são importados direto pra base. Top temas cobertos no dia 1.</div></div></div>
+<div class="method-card"><div class="method-head">🔄 Conversas reais</div><div class="method-body"><div class="method-desc">Após go-live, monitoramento contínuo dos tickets que a IA não resolveu</div><div class="vant">✓ Aprende com a operação</div><div class="method-text">Toda semana novas perguntas frequentes são incorporadas à IDS. A base evolui com o uso real.</div></div></div>
+<div class="method-card"><div class="method-head">📚 Base existente</div><div class="method-body"><div class="method-desc">FAQs, central de ajuda, manuais internos do cliente</div><div class="vant">✓ Reaproveitamento</div><div class="method-text">Importação e adaptação ao formato N1 da ClaudIA. Versão controlada, audit trail completo.</div></div></div>
+<div class="method-card"><div class="method-head">🛠️ Integrações API</div><div class="method-body"><div class="method-desc">Conectar ClaudIA aos sistemas internos do cliente</div><div class="vant">✓ Destrava Edição + Visualização</div><div class="method-text">APIs de consulta de status, escrita em cadastro, recuperação de senha. Sem integração: só Conteúdo automatiza (78% da base).</div></div></div>
+</div>
+</div><div id="auditoria" class="tab-content">
+<div class="section-header">
+<div class="section-title">Amostras de auditoria</div>
+<div class="section-subtitle">Um ticket real por macro-tema · PII removida · 51 exemplos</div>
+<div class="section-rule"></div>
+</div>
+<div class="audit-filter-bar" id="auditFilterBar">
+<span class="filter-label">Filtrar:</span>
+<button class="filter-btn active" onclick="filterAudit('all',this)">Todos</button>
+<button class="filter-btn cont" onclick="filterAudit('classif-conteudo',this)">🟢 Conteúdo</button>
+<button class="filter-btn edicao" onclick="filterAudit('classif-edicao',this)">🟠 Edição</button>
+<button class="filter-btn viz" onclick="filterAudit('classif-visualizacao',this)">🔵 Visualização</button>
+<button class="filter-btn n3" onclick="filterAudit('classif-n3',this)">🟣 N3</button>
+<span class="audit-count" id="auditCount"></span>
+</div>
+<div class="audit-grid">
+<div class="ticket-card" data-classif="conteudo" data-tag="tag0">
+<div class="ticket-head">
+<span class="ticket-tag-label">Configuração Sistema</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Como configurar a seleção dos componentes de um exame no sistema SMARTLAB/SMARTWEB</div>
+<div class="msg-bubble agent">Atendimento foi realizado pelo time N1, mas não há registro da interação ou resposta fornecida</div>
+<div class="msg-who">314 tickets · 22.2% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> Dúvidas operacionais sobre como configurar funcionalidades padrão do ERP (SMARTCLIN/SMARTHEALTH/X-Clinic).</div>
+</div>
+</div><div class="ticket-card" data-classif="conteudo" data-tag="tag1">
+<div class="ticket-head">
+<span class="ticket-tag-label">Faturamento e Fiscal</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Como consultar ou verificar a posição de faturamento para itens não faturados no sistema</div>
+<div class="msg-bubble agent">Atendimento realizado pelo time N1 sem registro detalhado da interação</div>
+<div class="msg-who">221 tickets · 15.6% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> Dúvidas sobre faturamento, emissão fiscal, RPS, tributação e procedimentos contábeis.</div>
+</div>
+</div><div class="ticket-card" data-classif="conteudo" data-tag="tag2">
+<div class="ticket-head">
+<span class="ticket-tag-label">Configuração PACS</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Como realizar a alteração da logo dentro do PACS</div>
+<div class="msg-bubble agent">Atendimento realizado pelo time N1 sem registro detalhado da interação</div>
+<div class="msg-who">142 tickets · 10.0% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> Configuração do servidor de imagens (PACS Aurora) — DICOM, viewers, distribuição de laudos.</div>
+</div>
+</div><div class="ticket-card" data-classif="conteudo" data-tag="tag3">
+<div class="ticket-head">
+<span class="ticket-tag-label">Central de Laudos</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Como imprimir um laudo sem fechar o editor de digitação no sistema Korus</div>
+<div class="msg-bubble agent">Atendimento realizado pelo time N1 sem registro detalhado da solução</div>
+<div class="msg-who">95 tickets · 6.7% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> Operação da Central de Laudos (Korus) — digitação, fila, distribuição e edição de laudos.</div>
+</div>
+</div><div class="ticket-card" data-classif="edicao" data-tag="tag4">
+<div class="ticket-head">
+<span class="ticket-tag-label">Agenda Sistema</span>
+<span class="ticket-badge edicao">🟠 Edição</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Como cancelar horários agendados no sistema</div>
+<div class="msg-bubble agent">Atendimento realizado pelo time N1 sem registro detalhado da interação</div>
+<div class="msg-who">68 tickets · 4.8% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Edição?</strong> Criação/alteração de agendas, salas, disposição e bloqueios de agenda.</div>
+</div>
+</div><div class="ticket-card" data-classif="conteudo" data-tag="tag5">
+<div class="ticket-head">
+<span class="ticket-tag-label">Outros (long tail)</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">(sem amostra)</div>
+
+<div class="msg-who">61 tickets · 4.5% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> TAGs de Conteúdo com volume baixo individual: Suporte Smart, Faturamento e Tesouraria, Solicitação de Informações, RPS e Tributação, CNES Profissionais, Tipos de Atendimento, Funcionalidades do Sistema, Prioridade Sistema.... FAQ-resolvíveis pontuais.</div>
+</div>
+</div><div class="ticket-card" data-classif="conteudo" data-tag="tag6">
+<div class="ticket-head">
+<span class="ticket-tag-label">Configuração de Campos</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Como ajustar o filtro de data na funcionalidade de Pré-Internação do sistema SmartHealth módulo CAPTA</div>
+<div class="msg-bubble agent">Atendimento realizado pelo time N1 sem registro de interação disponível</div>
+<div class="msg-who">58 tickets · 4.1% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> Como configurar campos exibidos em fichas, telas e relatórios.</div>
+</div>
+</div><div class="ticket-card" data-classif="edicao" data-tag="tag7">
+<div class="ticket-head">
+<span class="ticket-tag-label">Acesso e Permissões</span>
+<span class="ticket-badge edicao">🟠 Edição</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Como criar um usuário no portal de chamados do sistema SMARTHEALTH</div>
+<div class="msg-bubble agent">Atendimento foi realizado pelo time N1, mas não há registro detalhado da interação</div>
+<div class="msg-who">48 tickets · 3.4% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Edição?</strong> Criar usuário, conceder permissão, alterar senha — escrita no sistema de IAM.</div>
+</div>
+</div><div class="ticket-card" data-classif="edicao" data-tag="tag8">
+<div class="ticket-head">
+<span class="ticket-tag-label">Gestão de Convênios</span>
+<span class="ticket-badge edicao">🟠 Edição</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Como cadastrar novos convênios e empresas no sistema</div>
+<div class="msg-bubble agent">Atendimento realizado pelo time N1 sem registro detalhado da interação</div>
+<div class="msg-who">40 tickets · 2.8% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Edição?</strong> Cadastrar, alterar e configurar convênios médicos no sistema.</div>
+</div>
+</div><div class="ticket-card" data-classif="conteudo" data-tag="tag9">
+<div class="ticket-head">
+<span class="ticket-tag-label">Sistema Korus</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Dúvida sobre funcionalidades ou acesso ao dashboard do sistema Korus</div>
+<div class="msg-bubble agent">Atendimento realizado pelo time N1 sem registro de interação detalhada</div>
+<div class="msg-who">28 tickets · 2.0% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> Dúvidas operacionais específicas do sistema Korus (estação de laudos).</div>
+</div>
+</div><div class="ticket-card" data-classif="conteudo" data-tag="tag10">
+<div class="ticket-head">
+<span class="ticket-tag-label">Certificado Digital</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Dúvida sobre certificado digital no sistema SMARTCLIN</div>
+<div class="msg-bubble agent">Atendimento realizado pelo time N1 sem registro detalhado da interação</div>
+<div class="msg-who">25 tickets · 1.8% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> Como instalar/configurar certificado digital para assinatura e fiscal.</div>
+</div>
+</div><div class="ticket-card" data-classif="conteudo" data-tag="tag11">
+<div class="ticket-head">
+<span class="ticket-tag-label">Suporte ClickVita</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Como corrigir erro de digitação no ClickVitta</div>
+<div class="msg-bubble agent">Atendimento realizado pelo time N1 sem registro de interação detalhada</div>
+<div class="msg-who">25 tickets · 1.8% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> Dúvidas operacionais do ClickVita (portal de agendamento online).</div>
+</div>
+</div><div class="ticket-card" data-classif="conteudo" data-tag="tag12">
+<div class="ticket-head">
+<span class="ticket-tag-label">Sistema X-Clinic Nexus</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Como alterar valores no sistema X-Clinic, módulo Nexus, submódulo Cadastro e Configurações</div>
+<div class="msg-bubble agent">Atendimento realizado pelo time N1 sem registro detalhado da interação</div>
+<div class="msg-who">24 tickets · 1.7% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> Dúvidas operacionais do X-Clinic e seus módulos Nexus.</div>
+</div>
+</div><div class="ticket-card" data-classif="conteudo" data-tag="tag13">
+<div class="ticket-head">
+<span class="ticket-tag-label">Configuração de Impressoras</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Como resolver erro de configuração na funcionalidade de Impressão sob Demanda do sistema PACS Aurora</div>
+<div class="msg-bubble agent">Atendimento foi direcionado para o time N1, mas não há registro detalhado da solução no sistema</div>
+<div class="msg-who">21 tickets · 1.5% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> Configurar impressoras de etiquetas, laudos e fichas.</div>
+</div>
+</div><div class="ticket-card" data-classif="conteudo" data-tag="tag14">
+<div class="ticket-head">
+<span class="ticket-tag-label">Guias TISS</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Como imprimir guia TISS no sistema SMARTLAB</div>
+<div class="msg-bubble agent">Atendimento foi realizado pelo time N1, mas não há registro detalhado da interação ou solução fornecida</div>
+<div class="msg-who">20 tickets · 1.4% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> Geração, ajuste e validação de guias TISS para faturamento.</div>
+</div>
+</div><div class="ticket-card" data-classif="edicao" data-tag="tag15">
+<div class="ticket-head">
+<span class="ticket-tag-label">Configurações do Sistema</span>
+<span class="ticket-badge edicao">🟠 Edição</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Como alterar a logo em documentos impressos no sistema</div>
+<div class="msg-bubble agent">Atendimento realizado pelo time N1 sem registro detalhado da interação</div>
+<div class="msg-who">20 tickets · 1.4% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Edição?</strong> Alterações em parâmetros, switches e configurações globais.</div>
+</div>
+</div><div class="ticket-card" data-classif="conteudo" data-tag="tag16">
+<div class="ticket-head">
+<span class="ticket-tag-label">Problemas Técnicos Sistema</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Problema com caixa indisponível no sistema X-Clinic</div>
+<div class="msg-bubble agent">Atendimento foi realizado pelo time N1, mas não há registro da interação ou solução fornecida</div>
+<div class="msg-who">18 tickets · 1.3% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> Erros técnicos pontuais — geralmente respondíveis por FAQ.</div>
+</div>
+</div><div class="ticket-card" data-classif="edicao" data-tag="tag17">
+<div class="ticket-head">
+<span class="ticket-tag-label">Bloqueios e Desabilitações</span>
+<span class="ticket-badge edicao">🟠 Edição</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Como desbloquear um laudo que está sendo acessado por outro usuário no sistema KORUS</div>
+<div class="msg-bubble agent">Atendimento foi realizado pelo time N1, mas não há registro detalhado da solução fornecida</div>
+<div class="msg-who">17 tickets · 1.2% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Edição?</strong> Bloquear ou desabilitar usuário, perfil, módulo, função.</div>
+</div>
+</div><div class="ticket-card" data-classif="n3" data-tag="tag18">
+<div class="ticket-head">
+<span class="ticket-tag-label">Atualizações e Suporte Técnico</span>
+<span class="ticket-badge n3">🟣 Escalonado N3</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Informações sobre a atualização TISS 4.03.00 no sistema X-Clinic módulo Nexus/Faturamento</div>
+<div class="msg-bubble agent">Atendimento foi realizado pelo time N1, mas não há registro detalhado da interação no sistema</div>
+<div class="msg-who">15 tickets · 1.1% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Escalonado N3?</strong> Suporte a patches, updates, troubleshooting de servidor — toca DBA.</div>
+</div>
+</div><div class="ticket-card" data-classif="edicao" data-tag="tag19">
+<div class="ticket-head">
+<span class="ticket-tag-label">Configuração de Campos e Valores</span>
+<span class="ticket-badge edicao">🟠 Edição</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Como resolver problema de conversão de caracteres (vírgula para ponto) nos resultados do sistema LABLINK módulo Liberação</div>
+<div class="msg-bubble agent">Atendimento foi realizado pelo time N1 sem registro de interação detalhada</div>
+<div class="msg-who">14 tickets · 1.0% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Edição?</strong> Alterar tabelas paramétricas — valores, faixas, descrições.</div>
+</div>
+</div><div class="ticket-card" data-classif="visualizacao" data-tag="tag20">
+<div class="ticket-head">
+<span class="ticket-tag-label">Itens não aparecem no sistema</span>
+<span class="ticket-badge visualizacao">🔵 Visualização</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Por que os procedimentos não estão aparecendo na agenda do sistema?</div>
+<div class="msg-bubble agent">Atendimento realizado pelo time N1 sem registro detalhado da resolução</div>
+<div class="msg-who">14 tickets · 1.0% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Visualização?</strong> Diagnóstico de itens faltantes em telas/listas (consulta).</div>
+</div>
+</div><div class="ticket-card" data-classif="edicao" data-tag="tag21">
+<div class="ticket-head">
+<span class="ticket-tag-label">Gestão Acesso Citrix</span>
+<span class="ticket-badge edicao">🟠 Edição</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Como acessar o aplicativo Citrix Workspace - qual URL ou email usar</div>
+<div class="msg-bubble agent">Atendimento realizado pelo time N1 sem registro de interação detalhada</div>
+<div class="msg-who">13 tickets · 0.9% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Edição?</strong> Liberar/revogar acessos via Citrix (provisionamento de conta).</div>
+</div>
+</div><div class="ticket-card" data-classif="n3" data-tag="tag22">
+<div class="ticket-head">
+<span class="ticket-tag-label">Integrações API</span>
+<span class="ticket-badge n3">🟣 Escalonado N3</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Como fazer uma solicitação de API para integração com o sistema SMARTCLIN, especificamente para o submódulo AGENDA</div>
+<div class="msg-bubble agent">Atendimento foi realizado pelo time N1, mas não há registro das interações ou resoluções fornecidas</div>
+<div class="msg-who">13 tickets · 0.9% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Escalonado N3?</strong> Configurar e debugar integrações de API com terceiros (HL7/REST).</div>
+</div>
+</div><div class="ticket-card" data-classif="conteudo" data-tag="tag23">
+<div class="ticket-head">
+<span class="ticket-tag-label">Inconsistências Sistema Faturamento</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Por que o compromisso a pagar não está gerando o lançamento contábil de IRRF no sistema?</div>
+<div class="msg-bubble agent">Atendimento realizado pelo time N1 sem registro detalhado da interação</div>
+<div class="msg-who">12 tickets · 0.8% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> Erros e diferenças em valores/contagens de faturamento.</div>
+</div>
+</div><div class="ticket-card" data-classif="conteudo" data-tag="tag24">
+<div class="ticket-head">
+<span class="ticket-tag-label">PIX configuração e problemas</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Como funciona a taxa na condição de pagamento PIX?</div>
+<div class="msg-bubble agent">Atendimento realizado pelo time N1 sem registro de interação detalhada</div>
+<div class="msg-who">12 tickets · 0.8% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> Configurar geração de PIX no sistema (TEF) e diagnóstico de falha.</div>
+</div>
+</div><div class="ticket-card" data-classif="conteudo" data-tag="tag25">
+<div class="ticket-head">
+<span class="ticket-tag-label">Gestão de Ordem de Serviço</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Como incluir múltiplas prescrições em uma única ordem de serviço no sistema</div>
+<div class="msg-bubble agent">Atendimento realizado pelo time N1 sem registro de interação específica</div>
+<div class="msg-who">11 tickets · 0.8% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> Operação de ordens de serviço (OS) — abrir, atribuir, fechar.</div>
+</div>
+</div><div class="ticket-card" data-classif="conteudo" data-tag="tag26">
+<div class="ticket-head">
+<span class="ticket-tag-label">Suporte Módulo Arya</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Como configurar usuários no Suite/Arya</div>
+<div class="msg-bubble agent">Atendimento realizado pelo time N1 sem registro de interação detalhada</div>
+<div class="msg-who">7 tickets · 0.5% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> Dúvidas operacionais do módulo Arya (radiologia mobile).</div>
+</div>
+</div><div class="ticket-card" data-classif="conteudo" data-tag="tag27">
+<div class="ticket-head">
+<span class="ticket-tag-label">Licenciamento Sistema</span>
+<span class="ticket-badge conteudo">🟢 Conteúdo</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Como resolver o erro de número de licença excedido no X-Clinic?</div>
+<div class="msg-bubble agent">Atendimento realizado pelo time N1 sem registro de interação detalhada disponível</div>
+<div class="msg-who">7 tickets · 0.5% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Conteúdo?</strong> Gestão de licenças, ativação e renovação.</div>
+</div>
+</div><div class="ticket-card" data-classif="edicao" data-tag="tag28">
+<div class="ticket-head">
+<span class="ticket-tag-label">Gestão de Altas Hospitalares</span>
+<span class="ticket-badge edicao">🟠 Edição</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Como funcionam as altas de paciente programadas no sistema?</div>
+<div class="msg-bubble agent">Atendimento realizado pelo time N1 sem registro de interação detalhada</div>
+<div class="msg-who">6 tickets · 0.4% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Edição?</strong> Registrar alta hospitalar — escrita no prontuário.</div>
+</div>
+</div><div class="ticket-card" data-classif="edicao" data-tag="tag29">
+<div class="ticket-head">
+<span class="ticket-tag-label">Conflitos de Dados Cadastrais</span>
+<span class="ticket-badge edicao">🟠 Edição</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Como agendar consultas quando o paciente não tem médico de preferência, considerando que há médicos com precificações diferentes no sistema</div>
+<div class="msg-bubble agent">Não há registro de resposta do agente - atendimento foi realizado pelo time N1 sem documentação da solução</div>
+<div class="msg-who">6 tickets · 0.4% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Edição?</strong> Resolver duplicações, divergências e correções de cadastro.</div>
+</div>
+</div><div class="ticket-card" data-classif="n3" data-tag="tag30">
+<div class="ticket-head">
+<span class="ticket-tag-label">Backup e Armazenamento</span>
+<span class="ticket-badge n3">🟣 Escalonado N3</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Como funciona o auto salvamento no sistema SmartHealth/SmartWeb?</div>
+<div class="msg-bubble agent">Não há registro de resposta específica do agente no export</div>
+<div class="msg-who">5 tickets · 0.4% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Escalonado N3?</strong> Configurar/diagnosticar backups e volumetria de storage.</div>
+</div>
+</div><div class="ticket-card" data-classif="n3" data-tag="tag31">
+<div class="ticket-head">
+<span class="ticket-tag-label">Execução Dbsync</span>
+<span class="ticket-badge n3">🟣 Escalonado N3</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Preciso de informações sobre banco de dados</div>
+<div class="msg-bubble agent">Atendimento realizado pelo time N1 sem registro detalhado da interação</div>
+<div class="msg-who">5 tickets · 0.4% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Escalonado N3?</strong> Execução e troubleshooting de sincronização de banco (Dbsync).</div>
+</div>
+</div><div class="ticket-card" data-classif="visualizacao" data-tag="tag32">
+<div class="ticket-head">
+<span class="ticket-tag-label">Gráficos Lab</span>
+<span class="ticket-badge visualizacao">🔵 Visualização</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Como funciona o Gráfico Levey Jennings e as Regras de Westgard no sistema SMARTLAB</div>
+<div class="msg-bubble agent">Atendimento realizado pelo time N1 sem registro de interação detalhada</div>
+<div class="msg-who">3 tickets · 0.2% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Visualização?</strong> Consultar gráficos e dashboards do laboratório.</div>
+</div>
+</div><div class="ticket-card" data-classif="visualizacao" data-tag="tag33">
+<div class="ticket-head">
+<span class="ticket-tag-label">Prazo de Entrega</span>
+<span class="ticket-badge visualizacao">🔵 Visualização</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Qual é a data de entrega do exame?</div>
+<div class="msg-bubble agent">Atendimento realizado pelo time N1 sem registro detalhado da interação</div>
+<div class="msg-who">3 tickets · 0.2% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Visualização?</strong> Consultar prazo de entrega de exames/laudos.</div>
+</div>
+</div><div class="ticket-card" data-classif="edicao" data-tag="tag34">
+<div class="ticket-head">
+<span class="ticket-tag-label">Gestão contas analíticas</span>
+<span class="ticket-badge edicao">🟠 Edição</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Como adicionar um novo motivo para conta analítica no sistema SmartHealth</div>
+<div class="msg-bubble agent">Atendimento foi realizado pelo time N1, mas não há registro da interação ou solução fornecida</div>
+<div class="msg-who">2 tickets · 0.1% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Edição?</strong> Criar/manter contas analíticas do plano contábil.</div>
+</div>
+</div><div class="ticket-card" data-classif="visualizacao" data-tag="tag35">
+<div class="ticket-head">
+<span class="ticket-tag-label">Consulta de Resultados</span>
+<span class="ticket-badge visualizacao">🔵 Visualização</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">TELA DE RESULTADO</div>
+<div class="msg-bubble agent">Atendimento realizado pelo time N1 (sem registro de interação no export)</div>
+<div class="msg-who">2 tickets · 0.1% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Visualização?</strong> Localizar/consultar resultados de exames.</div>
+</div>
+</div><div class="ticket-card" data-classif="visualizacao" data-tag="tag36">
+<div class="ticket-head">
+<span class="ticket-tag-label">Localizar número do lote</span>
+<span class="ticket-badge visualizacao">🔵 Visualização</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Como encontrar ou identificar o número do lote no sistema X-Clinic, módulo Nexus, submódulo Faturamento</div>
+<div class="msg-bubble agent">Atendimento foi realizado pelo time N1 mas não há registro da interação no sistema</div>
+<div class="msg-who">2 tickets · 0.1% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Visualização?</strong> Consultar/localizar número de lote de faturamento ou exame.</div>
+</div>
+</div><div class="ticket-card" data-classif="n3" data-tag="tag37">
+<div class="ticket-head">
+<span class="ticket-tag-label">Configuração Módulos Laboratoriais</span>
+<span class="ticket-badge n3">🟣 Escalonado N3</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Como habilitar a funcionalidade Delta Check no módulo de Bioquímica do sistema LABLINK PRO</div>
+<div class="msg-bubble agent">Atendimento realizado pelo time N1 sem registro detalhado da interação</div>
+<div class="msg-who">2 tickets · 0.1% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Escalonado N3?</strong> Configuração específica de módulos laboratoriais.</div>
+</div>
+</div><div class="ticket-card" data-classif="n3" data-tag="tag38">
+<div class="ticket-head">
+<span class="ticket-tag-label">Configuração Workspace</span>
+<span class="ticket-badge n3">🟣 Escalonado N3</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Como inserir colaboradores na Fila Técnica do sistema Korus</div>
+<div class="msg-bubble agent">Atendimento realizado pelo time N1 sem registro de interação detalhada</div>
+<div class="msg-who">2 tickets · 0.1% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Escalonado N3?</strong> Configurar workspace/desktop do usuário (env específico).</div>
+</div>
+</div><div class="ticket-card" data-classif="n3" data-tag="tag39">
+<div class="ticket-head">
+<span class="ticket-tag-label">Múltiplas instâncias módulos</span>
+<span class="ticket-badge n3">🟣 Escalonado N3</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Como usar duas unidades com serviços distintos no módulo CIRURG</div>
+<div class="msg-bubble agent">Atendimento realizado pelo time N1 sem registro de interação detalhada</div>
+<div class="msg-who">2 tickets · 0.1% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Escalonado N3?</strong> Operar múltiplas instâncias do mesmo módulo simultaneamente.</div>
+</div>
+</div><div class="ticket-card" data-classif="n3" data-tag="tag40">
+<div class="ticket-head">
+<span class="ticket-tag-label">Cálculos automáticos LABLINK</span>
+<span class="ticket-badge n3">🟣 Escalonado N3</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Como calcular a taxa de filtração glomerular no sistema LABLINK</div>
+<div class="msg-bubble agent">Atendimento foi realizado pelo time N1, mas não há registro das interações no export do sistema</div>
+<div class="msg-who">2 tickets · 0.1% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Escalonado N3?</strong> Configurar/debugar cálculos automáticos no LABLINK.</div>
+</div>
+</div><div class="ticket-card" data-classif="edicao" data-tag="tag41">
+<div class="ticket-head">
+<span class="ticket-tag-label">Remover amostra folha</span>
+<span class="ticket-badge edicao">🟠 Edição</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">É possível retirar/remover uma amostra da folha de trabalho no sistema?</div>
+<div class="msg-bubble agent">Não há registro de resposta do agente no export do sistema</div>
+<div class="msg-who">1 tickets · 0.1% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Edição?</strong> Remover amostra de folha laboratorial.</div>
+</div>
+</div><div class="ticket-card" data-classif="visualizacao" data-tag="tag42">
+<div class="ticket-head">
+<span class="ticket-tag-label">Volumetria Drive Aurora</span>
+<span class="ticket-badge visualizacao">🔵 Visualização</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Como verificar ou monitorar a volumetria de dados no Drive Aurora</div>
+<div class="msg-bubble agent">Atendimento realizado pelo time N1 sem registro de interação detalhada</div>
+<div class="msg-who">1 tickets · 0.1% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Visualização?</strong> Consultar volumetria de armazenamento Aurora.</div>
+</div>
+</div><div class="ticket-card" data-classif="n3" data-tag="tag43">
+<div class="ticket-head">
+<span class="ticket-tag-label">Fature Tecnospeed</span>
+<span class="ticket-badge n3">🟣 Escalonado N3</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">FATURE - TECNOSPEED</div>
+<div class="msg-bubble agent">Atendimento realizado pelo time N1 (sem registro de interação no export — Pixeon Jira).</div>
+<div class="msg-who">1 tickets · 0.1% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Escalonado N3?</strong> Integração FATURE × Tecnospeed (NFe/NFSe).</div>
+</div>
+</div><div class="ticket-card" data-classif="n3" data-tag="tag44">
+<div class="ticket-head">
+<span class="ticket-tag-label">Determinação GVE 20/03</span>
+<span class="ticket-badge n3">🟣 Escalonado N3</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Informações sobre a Determinação técnica GVE 20/03 relacionada a Mogi</div>
+<div class="msg-bubble agent">Atendimento realizado pelo time N1 sem registro de interação detalhada</div>
+<div class="msg-who">1 tickets · 0.1% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Escalonado N3?</strong> Caso específico GVE — análise individual.</div>
+</div>
+</div><div class="ticket-card" data-classif="visualizacao" data-tag="tag45">
+<div class="ticket-head">
+<span class="ticket-tag-label">Vigência Contrato</span>
+<span class="ticket-badge visualizacao">🔵 Visualização</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Qual é a vigência do contrato AKC/Pixeon?</div>
+<div class="msg-bubble agent">Atendimento realizado pelo time N1 sem registro de interação disponível</div>
+<div class="msg-who">1 tickets · 0.1% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Visualização?</strong> Consultar/alterar vigência de contrato de paciente.</div>
+</div>
+</div><div class="ticket-card" data-classif="n3" data-tag="tag46">
+<div class="ticket-head">
+<span class="ticket-tag-label">WebService HPARDINI</span>
+<span class="ticket-badge n3">🟣 Escalonado N3</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">WebService HPARDINI</div>
+<div class="msg-bubble agent">Atendimento realizado pelo time N1 (sem registro de interação no export — Pixeon Jira)</div>
+<div class="msg-who">1 tickets · 0.1% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Escalonado N3?</strong> Integração WebService com HPARDINI (laudos terceirizados).</div>
+</div>
+</div><div class="ticket-card" data-classif="n3" data-tag="tag47">
+<div class="ticket-head">
+<span class="ticket-tag-label">Erro Webservice Bradesco</span>
+<span class="ticket-badge n3">🟣 Escalonado N3</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Como resolver erro na comunicação com webservice do Bradesco no sistema SmartLab</div>
+<div class="msg-bubble agent">Atendimento realizado pelo time N1 sem registro de interação detalhada</div>
+<div class="msg-who">1 tickets · 0.1% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Escalonado N3?</strong> Erro em webservice do Bradesco — análise de falha de comunicação.</div>
+</div>
+</div><div class="ticket-card" data-classif="visualizacao" data-tag="tag48">
+<div class="ticket-head">
+<span class="ticket-tag-label">Número de protocolo</span>
+<span class="ticket-badge visualizacao">🔵 Visualização</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">(sem amostra)</div>
+
+<div class="msg-who">1 tickets · 0.1% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Visualização?</strong> Gerar/consultar número de protocolo de atendimento.</div>
+</div>
+</div><div class="ticket-card" data-classif="visualizacao" data-tag="tag49">
+<div class="ticket-head">
+<span class="ticket-tag-label">Via de Acesso Centro Cirúrgico</span>
+<span class="ticket-badge visualizacao">🔵 Visualização</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Via de acesso - Centro Cirurg (100%)</div>
+<div class="msg-bubble agent">Atendimento realizado pelo time N1 sem registro detalhado de interação</div>
+<div class="msg-who">1 tickets · 0.1% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Visualização?</strong> Configurar via de acesso (entrada) no Centro Cirúrgico.</div>
+</div>
+</div><div class="ticket-card" data-classif="n3" data-tag="tag50">
+<div class="ticket-head">
+<span class="ticket-tag-label">Sintaxe CASE</span>
+<span class="ticket-badge n3">🟣 Escalonado N3</span>
+</div>
+<div class="ticket-body">
+<div class="ticket-chat">
+<div class="msg-bubble">Qual é a sintaxe correta para usar case no sistema SMARTHEALTH módulo REPORT?</div>
+<div class="msg-bubble agent">Atendimento realizado pelo time N1 sem registro de interação detalhada</div>
+<div class="msg-who">1 tickets · 0.1% da base</div>
+</div>
+<div class="ticket-why"><strong>Por que Escalonado N3?</strong> Sintaxe de CASE em scripts SQL custom — análise individual.</div>
+</div>
+</div>
+</div>
+</div>
+</main><script id="data" type="application/json">{"macros": [{"id": "tag0", "name": "Configuração Sistema", "description": "Dúvidas operacionais sobre como configurar funcionalidades padrão do ERP (SMARTCLIN/SMARTHEALTH/X-Clinic).", "total": 314, "pct": 22.2, "class": "Conteúdo"}, {"id": "tag1", "name": "Faturamento e Fiscal", "description": "Dúvidas sobre faturamento, emissão fiscal, RPS, tributação e procedimentos contábeis.", "total": 221, "pct": 15.6, "class": "Conteúdo"}, {"id": "tag2", "name": "Configuração PACS", "description": "Configuração do servidor de imagens (PACS Aurora) — DICOM, viewers, distribuição de laudos.", "total": 142, "pct": 10.0, "class": "Conteúdo"}, {"id": "tag3", "name": "Central de Laudos", "description": "Operação da Central de Laudos (Korus) — digitação, fila, distribuição e edição de laudos.", "total": 95, "pct": 6.7, "class": "Conteúdo"}, {"id": "tag4", "name": "Agenda Sistema", "description": "Criação/alteração de agendas, salas, disposição e bloqueios de agenda.", "total": 68, "pct": 4.8, "class": "Edição"}, {"id": "tag5", "name": "Outros (long tail)", "description": "TAGs de Conteúdo com volume baixo individual: Suporte Smart, Faturamento e Tesouraria, Solicitação de Informações, RPS e Tributação, CNES Profissionais, Tipos de Atendimento, Funcionalidades do Sistema, Prioridade Sistema.... FAQ-resolvíveis pontuais.", "total": 61, "pct": 4.5, "class": "Conteúdo"}, {"id": "tag6", "name": "Configuração de Campos", "description": "Como configurar campos exibidos em fichas, telas e relatórios.", "total": 58, "pct": 4.1, "class": "Conteúdo"}, {"id": "tag7", "name": "Acesso e Permissões", "description": "Criar usuário, conceder permissão, alterar senha — escrita no sistema de IAM.", "total": 48, "pct": 3.4, "class": "Edição"}, {"id": "tag8", "name": "Gestão de Convênios", "description": "Cadastrar, alterar e configurar convênios médicos no sistema.", "total": 40, "pct": 2.8, "class": "Edição"}, {"id": "tag9", "name": "Sistema Korus", "description": "Dúvidas operacionais específicas do sistema Korus (estação de laudos).", "total": 28, "pct": 2.0, "class": "Conteúdo"}, {"id": "tag10", "name": "Certificado Digital", "description": "Como instalar/configurar certificado digital para assinatura e fiscal.", "total": 25, "pct": 1.8, "class": "Conteúdo"}, {"id": "tag11", "name": "Suporte ClickVita", "description": "Dúvidas operacionais do ClickVita (portal de agendamento online).", "total": 25, "pct": 1.8, "class": "Conteúdo"}, {"id": "tag12", "name": "Sistema X-Clinic Nexus", "description": "Dúvidas operacionais do X-Clinic e seus módulos Nexus.", "total": 24, "pct": 1.7, "class": "Conteúdo"}, {"id": "tag13", "name": "Configuração de Impressoras", "description": "Configurar impressoras de etiquetas, laudos e fichas.", "total": 21, "pct": 1.5, "class": "Conteúdo"}, {"id": "tag14", "name": "Guias TISS", "description": "Geração, ajuste e validação de guias TISS para faturamento.", "total": 20, "pct": 1.4, "class": "Conteúdo"}, {"id": "tag15", "name": "Configurações do Sistema", "description": "Alterações em parâmetros, switches e configurações globais.", "total": 20, "pct": 1.4, "class": "Edição"}, {"id": "tag16", "name": "Problemas Técnicos Sistema", "description": "Erros técnicos pontuais — geralmente respondíveis por FAQ.", "total": 18, "pct": 1.3, "class": "Conteúdo"}, {"id": "tag17", "name": "Bloqueios e Desabilitações", "description": "Bloquear ou desabilitar usuário, perfil, módulo, função.", "total": 17, "pct": 1.2, "class": "Edição"}, {"id": "tag18", "name": "Atualizações e Suporte Técnico", "description": "Suporte a patches, updates, troubleshooting de servidor — toca DBA.", "total": 15, "pct": 1.1, "class": "Escalonado N3"}, {"id": "tag19", "name": "Configuração de Campos e Valores", "description": "Alterar tabelas paramétricas — valores, faixas, descrições.", "total": 14, "pct": 1.0, "class": "Edição"}, {"id": "tag20", "name": "Itens não aparecem no sistema", "description": "Diagnóstico de itens faltantes em telas/listas (consulta).", "total": 14, "pct": 1.0, "class": "Visualização"}, {"id": "tag21", "name": "Gestão Acesso Citrix", "description": "Liberar/revogar acessos via Citrix (provisionamento de conta).", "total": 13, "pct": 0.9, "class": "Edição"}, {"id": "tag22", "name": "Integrações API", "description": "Configurar e debugar integrações de API com terceiros (HL7/REST).", "total": 13, "pct": 0.9, "class": "Escalonado N3"}, {"id": "tag23", "name": "Inconsistências Sistema Faturamento", "description": "Erros e diferenças em valores/contagens de faturamento.", "total": 12, "pct": 0.8, "class": "Conteúdo"}, {"id": "tag24", "name": "PIX configuração e problemas", "description": "Configurar geração de PIX no sistema (TEF) e diagnóstico de falha.", "total": 12, "pct": 0.8, "class": "Conteúdo"}, {"id": "tag25", "name": "Gestão de Ordem de Serviço", "description": "Operação de ordens de serviço (OS) — abrir, atribuir, fechar.", "total": 11, "pct": 0.8, "class": "Conteúdo"}, {"id": "tag26", "name": "Suporte Módulo Arya", "description": "Dúvidas operacionais do módulo Arya (radiologia mobile).", "total": 7, "pct": 0.5, "class": "Conteúdo"}, {"id": "tag27", "name": "Licenciamento Sistema", "description": "Gestão de licenças, ativação e renovação.", "total": 7, "pct": 0.5, "class": "Conteúdo"}, {"id": "tag28", "name": "Gestão de Altas Hospitalares", "description": "Registrar alta hospitalar — escrita no prontuário.", "total": 6, "pct": 0.4, "class": "Edição"}, {"id": "tag29", "name": "Conflitos de Dados Cadastrais", "description": "Resolver duplicações, divergências e correções de cadastro.", "total": 6, "pct": 0.4, "class": "Edição"}, {"id": "tag30", "name": "Backup e Armazenamento", "description": "Configurar/diagnosticar backups e volumetria de storage.", "total": 5, "pct": 0.4, "class": "Escalonado N3"}, {"id": "tag31", "name": "Execução Dbsync", "description": "Execução e troubleshooting de sincronização de banco (Dbsync).", "total": 5, "pct": 0.4, "class": "Escalonado N3"}, {"id": "tag32", "name": "Gráficos Lab", "description": "Consultar gráficos e dashboards do laboratório.", "total": 3, "pct": 0.2, "class": "Visualização"}, {"id": "tag33", "name": "Prazo de Entrega", "description": "Consultar prazo de entrega de exames/laudos.", "total": 3, "pct": 0.2, "class": "Visualização"}, {"id": "tag34", "name": "Gestão contas analíticas", "description": "Criar/manter contas analíticas do plano contábil.", "total": 2, "pct": 0.1, "class": "Edição"}, {"id": "tag35", "name": "Consulta de Resultados", "description": "Localizar/consultar resultados de exames.", "total": 2, "pct": 0.1, "class": "Visualização"}, {"id": "tag36", "name": "Localizar número do lote", "description": "Consultar/localizar número de lote de faturamento ou exame.", "total": 2, "pct": 0.1, "class": "Visualização"}, {"id": "tag37", "name": "Configuração Módulos Laboratoriais", "description": "Configuração específica de módulos laboratoriais.", "total": 2, "pct": 0.1, "class": "Escalonado N3"}, {"id": "tag38", "name": "Configuração Workspace", "description": "Configurar workspace/desktop do usuário (env específico).", "total": 2, "pct": 0.1, "class": "Escalonado N3"}, {"id": "tag39", "name": "Múltiplas instâncias módulos", "description": "Operar múltiplas instâncias do mesmo módulo simultaneamente.", "total": 2, "pct": 0.1, "class": "Escalonado N3"}, {"id": "tag40", "name": "Cálculos automáticos LABLINK", "description": "Configurar/debugar cálculos automáticos no LABLINK.", "total": 2, "pct": 0.1, "class": "Escalonado N3"}, {"id": "tag41", "name": "Remover amostra folha", "description": "Remover amostra de folha laboratorial.", "total": 1, "pct": 0.1, "class": "Edição"}, {"id": "tag42", "name": "Volumetria Drive Aurora", "description": "Consultar volumetria de armazenamento Aurora.", "total": 1, "pct": 0.1, "class": "Visualização"}, {"id": "tag43", "name": "Fature Tecnospeed", "description": "Integração FATURE × Tecnospeed (NFe/NFSe).", "total": 1, "pct": 0.1, "class": "Escalonado N3"}, {"id": "tag44", "name": "Determinação GVE 20/03", "description": "Caso específico GVE — análise individual.", "total": 1, "pct": 0.1, "class": "Escalonado N3"}, {"id": "tag45", "name": "Vigência Contrato", "description": "Consultar/alterar vigência de contrato de paciente.", "total": 1, "pct": 0.1, "class": "Visualização"}, {"id": "tag46", "name": "WebService HPARDINI", "description": "Integração WebService com HPARDINI (laudos terceirizados).", "total": 1, "pct": 0.1, "class": "Escalonado N3"}, {"id": "tag47", "name": "Erro Webservice Bradesco", "description": "Erro em webservice do Bradesco — análise de falha de comunicação.", "total": 1, "pct": 0.1, "class": "Escalonado N3"}, {"id": "tag48", "name": "Número de protocolo", "description": "Gerar/consultar número de protocolo de atendimento.", "total": 1, "pct": 0.1, "class": "Visualização"}, {"id": "tag49", "name": "Via de Acesso Centro Cirúrgico", "description": "Configurar via de acesso (entrada) no Centro Cirúrgico.", "total": 1, "pct": 0.1, "class": "Visualização"}, {"id": "tag50", "name": "Sintaxe CASE", "description": "Sintaxe de CASE em scripts SQL custom — análise individual.", "total": 1, "pct": 0.1, "class": "Escalonado N3"}], "total": 1415, "tetos": {"Conservador": 85.6, "Realista": 88.4, "Otimista": 91.9}, "retencao": {"Conservador": {"Conteúdo": 1.0, "Edição": 0.4, "Visualização": 0.6, "Escalonado N3": 0.0}, "Realista": {"Conteúdo": 1.0, "Edição": 0.55, "Visualização": 0.75, "Escalonado N3": 0.0}, "Otimista": {"Conteúdo": 1.0, "Edição": 0.75, "Visualização": 0.85, "Escalonado N3": 0.0}}, "pricing_tiers": [[4999, 3.89], [9999, 3.68], [24999, 3.31], [49999, 2.61], [1000000000, 2.42]]}</script>
+<script>
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const TETOS = DATA.retencao;
+const TETO_POND = DATA.tetos;
+let currentScenario = 'Realista';
+let op = { ttr:4, trt:24, csat:75, vol:587 };
+let roiPeriod = 'mes';
+
+const CSTATE = {};
+DATA.macros.forEach(m => {
+  CSTATE[m.id] = {
+    cls: m.class,
+    include: m.class !== 'Escalonado N3',
+    // Pixeon overrides: Edição realista 55%, N3 sempre 0
+    ret: m.class === 'Conteúdo' ? 100 : (m.class === 'Edição' ? 55 : (m.class === 'Visualização' ? 75 : 0))
+  };
+});
+
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  if (id === 'impacto') renderImpact();
+}
+
+function computeCustomTeto() {
+  let s = 0;
+  DATA.macros.forEach(m => {
+    const st = CSTATE[m.id];
+    if (st.include) s += m.total * st.ret / 100;
+  });
+  return s / DATA.total * 100;
+}
+
+function updateDistribution() {
+  const dist = {'Conteúdo':0, 'Edição':0, 'Visualização':0, 'Escalonado N3':0};
+  DATA.macros.forEach(m => {
+    const st = CSTATE[m.id];
+    dist[st.cls] = (dist[st.cls] || 0) + m.total;
+  });
+  const total = DATA.total;
+  const conPct = dist['Conteúdo'] / total * 100;
+  const conN = dist['Conteúdo'];
+  const edN = dist['Edição'];
+  const edPct = edN / total * 100;
+  const vzN = dist['Visualização'];
+  const vzPct = vzN / total * 100;
+  const evN = edN + vzN;
+  const evPct = evN / total * 100;
+  const n3N = dist['Escalonado N3'];
+  const n3Pct = n3N / total * 100;
+  const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  set('card-cont-pct', Math.round(conPct) + '%');
+  set('card-cont-n', conN.toLocaleString('pt-BR'));
+  // Pixeon: cards SEPARADOS pra Edição e Visualização
+  set('card-edicao-pct', Math.round(edPct) + '%');
+  set('card-edicao-n', edN.toLocaleString('pt-BR'));
+  set('card-visu-pct', Math.round(vzPct) + '%');
+  set('card-visu-n', vzN.toLocaleString('pt-BR'));
+  set('card-edviz-pct', Math.round(evPct) + '%');
+  set('card-edviz-n', evN.toLocaleString('pt-BR'));
+  set('card-n3-pct', n3Pct.toFixed(1) + '%');
+  set('card-n3-n', n3N.toLocaleString('pt-BR'));
+  ['card-cont-pct','card-edicao-pct','card-visu-pct','card-n3-pct'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.style.transition = 'transform 0.18s';
+      el.style.transform = 'scale(1.06)';
+      setTimeout(() => { el.style.transform = 'scale(1)'; }, 200);
+    }
+  });
+}
+
+function setHeroScenario(name) {
+  document.querySelectorAll('.sc-sel-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sel-'+name).classList.add('active');
+  currentScenario = name;
+  let teto = (name === 'Customizado') ? computeCustomTeto() : TETO_POND[name];
+  document.getElementById('hero-teto').textContent = Math.round(teto) + '%';
+  document.getElementById('hero-teto-sub').textContent = 'Cenário ' + name;
+  const liveEl = document.getElementById('live-teto');
+  if (liveEl) liveEl.textContent = Math.round(teto) + '%';
+  const liveDelta = document.getElementById('live-delta');
+  if (liveDelta) {
+    const realTeto = TETO_POND['Realista'];
+    const d = teto - realTeto;
+    const sign = d >= 0 ? '+' : '';
+    liveDelta.textContent = sign + d.toFixed(1) + 'pp vs. Realista padrão';
+  }
+  updateDistribution();
+  renderImpact();
+  renderROI();
+}
+
+function setCompMode(mode, btn) {
+  document.querySelectorAll('#composicao .mode-toggle button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const show = (mode === 'custom');
+  document.querySelectorAll('.bar-customize').forEach(el => el.style.display = show ? 'flex' : 'none');
+  document.getElementById('comp-live-banner').style.display = show ? 'block' : 'none';
+  if (show) setHeroScenario('Customizado');
+}
+
+document.querySelectorAll('.bar-row').forEach(row => {
+  const id = row.dataset.id;
+  const incEl = row.querySelector('input[data-action="include"]');
+  const clsEl = row.querySelector('select[data-action="cls"]');
+  const retEl = row.querySelector('input[data-action="ret"]');
+  const pctEl = row.querySelector('.ret-pct');
+  if (!incEl) return;
+  if (CSTATE[id].cls === 'Escalonado N3') incEl.checked = false;
+  pctEl.textContent = retEl.value + '%';
+  function onChange() {
+    CSTATE[id].include = incEl.checked;
+    CSTATE[id].cls = clsEl.value;
+    CSTATE[id].ret = parseInt(retEl.value);
+    row.classList.toggle('excluded', !incEl.checked);
+    pctEl.textContent = retEl.value + '%';
+    if (currentScenario === 'Customizado') {
+      const teto = computeCustomTeto();
+      const heroEl = document.getElementById('hero-teto');
+      const liveEl = document.getElementById('live-teto');
+      const liveDelta = document.getElementById('live-delta');
+      if (heroEl) {
+        heroEl.textContent = Math.round(teto) + '%';
+        heroEl.style.transition = 'transform 0.18s';
+        heroEl.style.transform = 'scale(1.08)';
+        setTimeout(() => { heroEl.style.transform = 'scale(1)'; }, 200);
+      }
+      if (liveEl) {
+        liveEl.textContent = Math.round(teto) + '%';
+        liveEl.style.transition = 'transform 0.18s';
+        liveEl.style.transform = 'scale(1.08)';
+        setTimeout(() => { liveEl.style.transform = 'scale(1)'; }, 200);
+      }
+      if (liveDelta) {
+        const realTeto = TETO_POND['Realista'];
+        const d = teto - realTeto;
+        const sign = d >= 0 ? '+' : '';
+        liveDelta.textContent = sign + d.toFixed(1) + 'pp vs. Realista padrão';
+      }
+      updateDistribution();
+      renderImpact();
+      renderROI();
+    }
+  }
+  incEl.addEventListener('change', onChange);
+  clsEl.addEventListener('change', () => {
+    const def = clsEl.value === 'Conteúdo' ? 100 : (clsEl.value === 'Edição' ? 65 : (clsEl.value === 'Visualização' ? 75 : 5));
+    retEl.value = def;
+    onChange();
+  });
+  retEl.addEventListener('input', onChange);
+});
+
+function fmt(n) { return n.toLocaleString('pt-BR', {maximumFractionDigits:0}); }
+function fmtBR(n) { return 'R$ ' + n.toLocaleString('pt-BR', {maximumFractionDigits:0}); }
+
+function changeOp(key, d) {
+  const limits = { ttr:[1,48], trt:[2,168], csat:[10,100], vol:[200,100000] };
+  op[key] = Math.max(limits[key][0], Math.min(limits[key][1], op[key]+d));
+  renderImpact();
+}
+
+function getCurrentTeto() {
+  return (currentScenario === 'Customizado') ? computeCustomTeto() : TETO_POND[currentScenario];
+}
+
+function renderImpact() {
+  const teto = getCurrentTeto() / 100;
+  const iaVol = Math.round(op.vol * teto);
+  const human = op.vol - iaVol;
+  const trtIA = Math.max(1, Math.round(op.trt * 0.35));
+  const csatIA = Math.min(98, Math.round(op.csat * 1.18));
+  const pctFree = Math.round((iaVol / op.vol) * 100);
+  document.getElementById('op-ttr').textContent = op.ttr;
+  document.getElementById('op-trt').textContent = op.trt;
+  document.getElementById('op-csat').textContent = op.csat;
+  document.getElementById('op-vol').textContent = fmt(op.vol);
+  const mg = document.getElementById('metricsGrid');
+  if (mg) mg.innerHTML = `
+    <div class="impact-card highlight">
+      <div class="impact-label">⚡ Tempo de 1ª resposta</div>
+      <div class="impact-compare">
+        <div class="impact-before"><div class="impact-val before">${op.ttr}h</div><div class="impact-sub">Hoje</div></div>
+        <div class="impact-arrow">→</div>
+        <div class="impact-after"><div class="impact-val after">&lt;5min</div><div class="impact-sub">Com ClaudIA</div></div>
+      </div>
+      <div style="text-align:center"><span class="impact-delta">↓ ${Math.round(op.ttr*60/5)}× mais rápido</span></div>
+    </div>
+    <div class="impact-card">
+      <div class="impact-label">🕐 Tempo de resolução</div>
+      <div class="impact-compare">
+        <div class="impact-before"><div class="impact-val before">${op.trt}h</div><div class="impact-sub">Hoje (média)</div></div>
+        <div class="impact-arrow">→</div>
+        <div class="impact-after"><div class="impact-val after">${trtIA}h</div><div class="impact-sub">Tickets automatizados</div></div>
+      </div>
+      <div style="text-align:center"><span class="impact-delta">↓ 65% mais rápido</span></div>
+    </div>
+    <div class="impact-card">
+      <div class="impact-label">😊 CSAT estimado</div>
+      <div class="impact-compare">
+        <div class="impact-before"><div class="impact-val before">${op.csat}%</div><div class="impact-sub">Hoje</div></div>
+        <div class="impact-arrow">→</div>
+        <div class="impact-after"><div class="impact-val after">${csatIA}%</div><div class="impact-sub">Projeção com ClaudIA</div></div>
+      </div>
+      <div style="text-align:center"><span class="impact-delta">↑ +${csatIA - op.csat}pp de satisfação</span></div>
+    </div>
+    <div class="impact-card highlight">
+      <div class="impact-label">🤖 Tickets resolvidos pela ClaudIA</div>
+      <div class="impact-compare">
+        <div class="impact-before"><div class="impact-val before">0</div><div class="impact-sub">Hoje</div></div>
+        <div class="impact-arrow">→</div>
+        <div class="impact-after"><div class="impact-val after">${fmt(iaVol)}</div><div class="impact-sub">Por mês</div></div>
+      </div>
+      <div style="text-align:center"><span class="impact-delta">${pctFree}% do volume total</span></div>
+    </div>`;
+  const sg = document.getElementById('scaleGrid');
+  if (sg) sg.innerHTML = `
+    <div class="scale-card"><div class="scale-val">+50%</div><div class="scale-label">${fmt(Math.round(op.vol*1.5))} tickets/mês<br>sem novo headcount</div></div>
+    <div class="scale-card featured"><div class="scale-val">2×</div><div class="scale-label">${fmt(op.vol*2)} tickets/mês<br>mesma equipe</div></div>
+    <div class="scale-card"><div class="scale-val">3×</div><div class="scale-label">${fmt(op.vol*3)} tickets/mês<br>com pequeno reforço</div></div>`;
+  const tg = document.getElementById('timeGrid');
+  if (tg) tg.innerHTML = `
+    <div class="time-card"><div class="time-icon">⏱️</div><div class="time-title">${fmt(Math.round(pctFree * op.vol * 0.05))}h liberadas/mês</div><div class="time-desc">Horas que o time para de gastar em tickets repetitivos e usa em casos complexos.</div></div>
+    <div class="time-card"><div class="time-icon">🎯</div><div class="time-title">Foco no que importa</div><div class="time-desc">Os ${fmt(human)} tickets humanos/mês recebem atenção total — casos complexos e exceções.</div></div>
+    <div class="time-card"><div class="time-icon">📈</div><div class="time-title">Escala sem contratação</div><div class="time-desc">Crescimento absorvido pela ClaudIA — equipe atual suporta múltiplos do volume sem novo headcount.</div></div>`;
+}
+
+function setImpactMode(mode, btn) {
+  document.querySelectorAll('#impacto .mode-toggle button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('impact-qual').style.display = (mode === 'qual') ? '' : 'none';
+  document.getElementById('impact-roi').style.display = (mode === 'roi') ? '' : 'none';
+  if (mode === 'roi') renderROI();
+}
+
+function priceForVolume(v) {
+  for (const [cap, p] of DATA.pricing_tiers) { if (v <= cap) return p; }
+  return DATA.pricing_tiers[DATA.pricing_tiers.length-1][1];
+}
+
+let priceManuallySet = false;
+function renderROI() {
+  const teto = getCurrentTeto();
+  const vol = parseInt(document.getElementById('roi-vol').value) || 0;
+  const setup = parseFloat(document.getElementById('roi-setup').value) || 0;
+  const priceEl = document.getElementById('roi-price');
+  if (!priceManuallySet) priceEl.value = priceForVolume(vol).toFixed(2);
+  const price = parseFloat(priceEl.value) || 0;
+  const resolvidos = vol * teto / 100;
+  const residual = vol - resolvidos;
+  const custoVar = resolvidos * price;
+  const mult = roiPeriod === 'ano' ? 12 : 1;
+  document.getElementById('roi-teto').value = Math.round(teto) + '% (' + currentScenario + ')';
+  document.getElementById('roi-resolvidos').textContent = fmt(resolvidos*mult);
+  document.getElementById('roi-custo').textContent = fmtBR(custoVar*mult);
+  const cpt = resolvidos > 0 ? (custoVar + setup/12) / resolvidos : 0;
+  document.getElementById('roi-cpt').textContent = fmtBR(cpt);
+  document.getElementById('roi-residual').textContent = fmt(residual*mult);
+}
+
+function setRoiPeriod(p, btn) {
+  document.querySelectorAll('.roi-period button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  roiPeriod = p;
+  renderROI();
+}
+
+document.getElementById('roi-vol').addEventListener('input', () => { priceManuallySet = false; renderROI(); });
+document.getElementById('roi-price').addEventListener('input', () => { priceManuallySet = true; renderROI(); });
+document.getElementById('roi-setup').addEventListener('input', renderROI);
+
+function filterAudit(filter, btn) {
+  document.querySelectorAll('#auditFilterBar .filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const cards = document.querySelectorAll('.ticket-card');
+  let visible = 0;
+  cards.forEach(card => {
+    let show = false;
+    if (filter === 'all') show = true;
+    else if (filter.startsWith('classif-')) show = card.dataset.classif === filter.replace('classif-','');
+    card.classList.toggle('hidden', !show);
+    if (show) visible++;
+  });
+  document.getElementById('auditCount').textContent = visible + ' de ' + cards.length + ' exemplos';
+}
+
+renderImpact();
+renderROI();
+filterAudit('all', document.querySelector('#auditFilterBar .filter-btn'));
+</script>
+</body>
+</html>
